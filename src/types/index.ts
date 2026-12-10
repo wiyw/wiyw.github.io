@@ -1,39 +1,3 @@
-import type { ReactNode } from 'react'
-
-export interface CommandSpec {
-  name: string
-  desc: string
-  aliases?: string[]
-  args?: string[]
-}
-
-export interface TerminalApi {
-  run: (raw: string) => void
-  clear: () => void
-  cwd: string
-  changeDir: (target?: string) => string | null
-}
-
-export interface TerminalEntry {
-  id: number
-  command: string | null
-  cwd?: string
-  output: ReactNode
-}
-
-export interface Completion {
-  value: string
-  matches: string[]
-}
-
-export type TabId = 'home' | 'projects' | 'blog' | 'github' | 'contact'
-
-export interface Tab {
-  id: TabId
-  label: string
-  command: string
-}
-
 export interface ProjectStat {
   area: string
   added: number

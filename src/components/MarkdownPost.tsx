@@ -2,72 +2,70 @@ import Markdown, { type Components } from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 
 const components: Components = {
-  h1: ({ children }) => (
-    <h1 className="mt-5 mb-2 flex items-baseline gap-2 text-[16px] font-bold text-text">
-      <span className="text-accent">#</span>
-      {children}
-    </h1>
-  ),
+  h1: ({ children }) => <h1 className="mt-8 mb-3 text-xl font-semibold tracking-tight text-ink first:mt-0">{children}</h1>,
   h2: ({ children }) => (
-    <h2 className="mt-5 mb-2 flex items-baseline gap-2 text-[14px] font-bold text-text">
-      <span className="text-blue">##</span>
+    <h2 className="mt-8 mb-3 border-b border-hairline pb-2 text-[17px] font-semibold tracking-tight text-ink first:mt-0">
       {children}
     </h2>
   ),
-  h3: ({ children }) => (
-    <h3 className="mt-4 mb-1.5 flex items-baseline gap-2 text-[13px] font-bold text-text">
-      <span className="text-cyan">###</span>
-      {children}
-    </h3>
-  ),
-  p: ({ children }) => <p className="my-2.5 text-[13px] leading-relaxed text-text">{children}</p>,
+  h3: ({ children }) => <h3 className="mt-6 mb-2 text-[14px] font-semibold text-ink">{children}</h3>,
+  p: ({ children }) => <p className="my-3 text-[14px] leading-[1.75] text-body">{children}</p>,
   a: ({ children, href }) => (
     <a
       href={href}
       target="_blank"
       rel="noreferrer"
-      className="text-blue underline decoration-blue/40 underline-offset-4 hover:text-cyan"
+      className="text-blue underline decoration-blue/30 underline-offset-4 transition-colors hover:text-cyan"
     >
       {children}
     </a>
   ),
-  ul: ({ children }) => <ul className="my-2.5 list-disc space-y-1 pl-5 text-[13px] text-text marker:text-dim">{children}</ul>,
-  ol: ({ children }) => <ol className="my-2.5 list-decimal space-y-1 pl-5 text-[13px] text-text marker:text-dim">{children}</ol>,
+  ul: ({ children }) => (
+    <ul className="my-3 list-disc space-y-1.5 pl-5 text-[14px] leading-relaxed text-body marker:text-dim">{children}</ul>
+  ),
+  ol: ({ children }) => (
+    <ol className="my-3 list-decimal space-y-1.5 pl-5 text-[14px] leading-relaxed text-body marker:text-dim">
+      {children}
+    </ol>
+  ),
   li: ({ children }) => <li className="pl-0.5">{children}</li>,
   code: ({ className, children }) => {
     const block = /language-/.test(className ?? '')
     if (block) return <code className={className}>{children}</code>
-    return <code className="bg-surface-2 px-1 py-0.5 text-[12px] text-cyan">{children}</code>
+    return (
+      <code className="rounded border border-hairline bg-surface-2 px-1.5 py-0.5 font-mono text-[12px] text-cyan">
+        {children}
+      </code>
+    )
   },
   pre: ({ children }) => (
-    <pre className="my-3 overflow-x-auto border border-border bg-bg-alt p-3 text-[12px] leading-relaxed text-text">
+    <pre className="my-4 overflow-x-auto rounded-lg border border-hairline bg-canvas-soft p-4 font-mono text-[12px] leading-relaxed text-body">
       {children}
     </pre>
   ),
   blockquote: ({ children }) => (
-    <blockquote className="my-3 border-l-2 border-accent pl-3 text-[13px] text-muted">{children}</blockquote>
+    <blockquote className="my-4 border-l-2 border-blue/40 pl-4 text-[13.5px] text-mute">{children}</blockquote>
   ),
-  hr: () => <hr className="my-5 border-border" />,
+  hr: () => <hr className="my-8 border-hairline" />,
   table: ({ children }) => (
-    <div className="my-3 overflow-x-auto">
+    <div className="my-4 overflow-x-auto rounded-lg border border-hairline">
       <table className="w-full border-collapse text-left text-[12px] tabular-nums">{children}</table>
     </div>
   ),
+  thead: ({ children }) => <thead className="bg-surface-2">{children}</thead>,
   th: ({ children }) => (
-    <th className="border-b border-border-strong px-2 py-1 font-bold uppercase tracking-[0.06em] text-muted">
+    <th className="border-b border-hairline px-3 py-2 font-mono text-[10px] font-medium uppercase tracking-[0.1em] text-mute">
       {children}
     </th>
   ),
-  td: ({ children }) => <td className="border-b border-border px-2 py-1 text-text">{children}</td>,
-  strong: ({ children }) => <strong className="font-bold text-text">{children}</strong>,
+  td: ({ children }) => <td className="border-b border-hairline px-3 py-2 text-body last:border-0">{children}</td>,
+  strong: ({ children }) => <strong className="font-semibold text-ink">{children}</strong>,
 }
 
 export default function MarkdownPost({ children }: { children: string }) {
   return (
-    <div className="max-w-2xl">
-      <Markdown remarkPlugins={[remarkGfm]} components={components}>
-        {children}
-      </Markdown>
-    </div>
+    <Markdown remarkPlugins={[remarkGfm]} components={components}>
+      {children}
+    </Markdown>
   )
 }
