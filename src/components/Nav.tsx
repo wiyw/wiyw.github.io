@@ -26,7 +26,7 @@ export default function Nav({ onOpenPalette }: { onOpenPalette: () => void }) {
       <div className="mx-auto flex h-16 w-full max-w-6xl items-center gap-6 px-6 md:px-8">
         <a href="#top" className="group flex items-baseline gap-2">
           <span className="font-mono text-[13px] font-semibold tracking-tight text-ink">wiyw</span>
-          <span className="hidden font-mono text-[11px] text-dim transition-colors group-hover:text-mute sm:inline">
+          <span className="hidden font-mono text-[11px] text-mute transition-colors group-hover:text-ink sm:inline">
             ~/greyson
           </span>
         </a>
@@ -46,14 +46,11 @@ export default function Nav({ onOpenPalette }: { onOpenPalette: () => void }) {
         <button
           type="button"
           onClick={onOpenPalette}
-          className="ml-auto flex items-center gap-2 rounded-md border border-hairline bg-surface px-2.5 py-1.5 text-[12px] text-mute transition-colors hover:border-hairline-strong hover:text-ink md:ml-0"
+          className="ml-auto flex items-center gap-2 rounded-lg border border-hairline bg-surface px-2.5 py-1.5 text-[12px] text-mute transition-colors hover:border-hairline-strong hover:text-ink max-md:min-h-11 md:ml-0"
           aria-label="Open command palette"
         >
-          <span aria-hidden="true" className="font-mono text-[11px] text-dim">
-            &gt;
-          </span>
           <span className="hidden sm:inline">search</span>
-          <kbd className="rounded border border-hairline px-1.5 py-0.5 font-mono text-[9.5px] text-dim">⌘K</kbd>
+          <kbd className="rounded border border-hairline px-1.5 py-0.5 font-mono text-[11px] text-mute">⌘K</kbd>
         </button>
       </div>
     </header>

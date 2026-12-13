@@ -2,29 +2,31 @@ import Markdown, { type Components } from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 
 const components: Components = {
-  h1: ({ children }) => <h1 className="mt-8 mb-3 text-xl font-semibold tracking-tight text-ink first:mt-0">{children}</h1>,
+  h1: ({ children }) => <h1 className="mt-8 mb-3 text-xl font-medium tracking-tight text-ink first:mt-0">{children}</h1>,
   h2: ({ children }) => (
-    <h2 className="mt-8 mb-3 border-b border-hairline pb-2 text-[17px] font-semibold tracking-tight text-ink first:mt-0">
+    <h2 className="mt-8 mb-3 border-b border-hairline pb-2 text-lg font-medium tracking-tight text-ink first:mt-0">
       {children}
     </h2>
   ),
-  h3: ({ children }) => <h3 className="mt-6 mb-2 text-[14px] font-semibold text-ink">{children}</h3>,
+  h3: ({ children }) => <h3 className="mt-6 mb-2 text-[15px] font-medium text-ink">{children}</h3>,
   p: ({ children }) => <p className="my-3 text-[14px] leading-[1.75] text-body">{children}</p>,
   a: ({ children, href }) => (
     <a
       href={href}
       target="_blank"
       rel="noreferrer"
-      className="text-blue underline decoration-blue/30 underline-offset-4 transition-colors hover:text-cyan"
+      className="text-blue underline decoration-blue/30 underline-offset-4 transition-colors hover:text-ink"
     >
       {children}
     </a>
   ),
   ul: ({ children }) => (
-    <ul className="my-3 list-disc space-y-1.5 pl-5 text-[14px] leading-relaxed text-body marker:text-dim">{children}</ul>
+    <ul className="my-3 list-disc space-y-1.5 pl-5 text-[14px] leading-relaxed text-body marker:text-hairline-strong">
+      {children}
+    </ul>
   ),
   ol: ({ children }) => (
-    <ol className="my-3 list-decimal space-y-1.5 pl-5 text-[14px] leading-relaxed text-body marker:text-dim">
+    <ol className="my-3 list-decimal space-y-1.5 pl-5 text-[14px] leading-relaxed text-body marker:text-hairline-strong">
       {children}
     </ol>
   ),
@@ -33,7 +35,7 @@ const components: Components = {
     const block = /language-/.test(className ?? '')
     if (block) return <code className={className}>{children}</code>
     return (
-      <code className="rounded border border-hairline bg-surface-2 px-1.5 py-0.5 font-mono text-[12px] text-cyan">
+      <code className="rounded border border-hairline bg-surface-2 px-1.5 py-0.5 font-mono text-[12px] text-ink">
         {children}
       </code>
     )
@@ -44,7 +46,7 @@ const components: Components = {
     </pre>
   ),
   blockquote: ({ children }) => (
-    <blockquote className="my-4 border-l-2 border-blue/40 pl-4 text-[13.5px] text-mute">{children}</blockquote>
+    <blockquote className="my-4 border-l-2 border-hairline-strong pl-4 text-[14px] text-mute">{children}</blockquote>
   ),
   hr: () => <hr className="my-8 border-hairline" />,
   table: ({ children }) => (
@@ -54,12 +56,12 @@ const components: Components = {
   ),
   thead: ({ children }) => <thead className="bg-surface-2">{children}</thead>,
   th: ({ children }) => (
-    <th className="border-b border-hairline px-3 py-2 font-mono text-[10px] font-medium uppercase tracking-[0.1em] text-mute">
+    <th className="border-b border-hairline px-3 py-2 font-mono text-[11px] font-medium text-mute">
       {children}
     </th>
   ),
-  td: ({ children }) => <td className="border-b border-hairline px-3 py-2 text-body last:border-0">{children}</td>,
-  strong: ({ children }) => <strong className="font-semibold text-ink">{children}</strong>,
+  td: ({ children }) => <td className="border-b border-hairline px-3 py-2 text-[13px] text-body last:border-0">{children}</td>,
+  strong: ({ children }) => <strong className="font-medium text-ink">{children}</strong>,
 }
 
 export default function MarkdownPost({ children }: { children: string }) {

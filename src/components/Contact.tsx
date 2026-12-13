@@ -35,14 +35,14 @@ function DiscordCopy() {
         href={profile.discordUrl}
         target="_blank"
         rel="noreferrer"
-        className="rounded-full border border-hairline-strong px-5 py-2.5 text-[13px] text-body transition-colors hover:border-blue/50 hover:text-ink"
+        className="inline-flex min-h-11 items-center rounded-[10px] border border-hairline-strong px-5 text-[13px] text-body transition-colors hover:border-blue/50 hover:text-ink active:translate-y-px"
       >
         discord @{profile.discord} ↗
       </a>
       <button
         type="button"
         onClick={copy}
-        className="font-mono text-[10.5px] text-dim transition-colors hover:text-blue"
+        className="font-mono text-[11px] text-mute transition-colors hover:text-ink"
         aria-label="Copy Discord handle"
       >
         [{copied ? 'copied' : 'copy'}]
@@ -57,7 +57,7 @@ export default function Contact() {
       id="contact"
       index="04"
       title="Contact"
-      aside="Firmware rabbit holes, tooling ideas, or a good diff: I'm in."
+      aside="Firmware rabbit holes, tooling ideas, or a good diff: I'm in"
     >
       <div className="grid gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-14">
         <div>
@@ -70,7 +70,7 @@ export default function Contact() {
               href={profile.github}
               target="_blank"
               rel="noreferrer"
-              className="rounded-full bg-ink px-5 py-2.5 text-[13px] font-medium text-canvas transition-colors hover:bg-white"
+              className="inline-flex min-h-11 items-center rounded-full bg-ink px-5 text-[13px] font-medium text-canvas transition-colors hover:bg-white active:translate-y-px"
             >
               github.com/wiyw ↗
             </a>
@@ -78,29 +78,29 @@ export default function Contact() {
           </div>
         </div>
 
-        <div className="border-t border-hairline pt-5 font-mono text-[11px] lg:border-t-0 lg:border-l lg:pt-0 lg:pl-10">
+        <div className="border-t border-hairline pt-5 font-mono text-[12px] lg:border-t-0 lg:border-l lg:pt-0 lg:pl-10">
           <div className="grid grid-cols-[5rem_1fr] gap-y-2">
-            <span className="text-dim">github</span>
-            <a href={profile.github} target="_blank" rel="noreferrer" className="text-mute hover:text-blue">
+            <span className="text-mute">github</span>
+            <a href={profile.github} target="_blank" rel="noreferrer" className="text-body underline-offset-4 hover:text-ink hover:underline">
               wiyw ↗
             </a>
-            <span className="text-dim">discord</span>
-            <a href={profile.discordUrl} target="_blank" rel="noreferrer" className="text-mute hover:text-blue">
+            <span className="text-mute">discord</span>
+            <a href={profile.discordUrl} target="_blank" rel="noreferrer" className="text-body underline-offset-4 hover:text-ink hover:underline">
               @{profile.discord} ↗
             </a>
-            <span className="text-dim">featured</span>
+            <span className="text-mute">featured</span>
             <a
               href="https://github.com/wiyw/jb-research"
               target="_blank"
               rel="noreferrer"
-              className="text-mute hover:text-blue"
+              className="text-body underline-offset-4 hover:text-ink hover:underline"
             >
               jb-research ↗
             </a>
-            <span className="text-dim">location</span>
-            <span className="text-mute">California, US</span>
+            <span className="text-mute">location</span>
+            <span className="text-body">California, US</span>
           </div>
-          <p className="mt-5 leading-relaxed text-dim">
+          <p className="mt-5 leading-relaxed text-mute">
             No contact form, no tracking pixels. Just links and, if you must, the API.
           </p>
         </div>

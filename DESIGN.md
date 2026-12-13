@@ -1,19 +1,25 @@
-# wiyw.github.io — Raycast structure, Tokyo Night palette
+# wiyw.github.io
 
-DESIGN.md for Greyson's portfolio: a near-black developer-tool surface laid out like a command palette, colored only by Tokyo Night, with Inter for voice and JetBrains Mono for anything the machine would say.
+Design record for Greyson's portfolio. Raycast's structure, Tokyo Night's palette, Inter for voice, JetBrains Mono for anything the machine would say.
 
-## 1. Visual Theme & Atmosphere
+## 1. Direction
 
-Professional developer console, not a terminal emulator. The page borrows Raycast's marketing language: near-black canvas, hairline 1px borders, a tight surface ladder, one white pill CTA, and generous section rhythm. Color comes from Tokyo Night: blue carries action, purple carries tags, cyan carries code, and green/yellow/red are reserved for diff and status semantics.
+- **Product.** A portfolio for Greyson (wiyw): iOS firmware reverse engineering, patch diffing and CVE work, with Linux ricing on the side.
+- **Character.** Exact, nocturnal, quietly wry.
+- **World.** A firmware workbench at night: terminal phosphor, IPSW archives, decompiler panes, Tokyo Night.
+- **Moments.** The jb-research diff panel with real build pairs and counts, and the hero prompt card.
+- **Signature.** The green `$` with a blue block cursor, in exactly three places.
 
-The terminal survives as a motif, not a mechanic: one hero card, one diff panel inside the featured project, and a `$` prompt wherever machine output is shown. Mood: quiet, technical, credible, a little nocturnal.
+## 2. Visual Theme & Atmosphere
 
-## 2. Color Palette & Roles
+Professional developer console, not a terminal emulator. Near-black canvas, hairline 1px borders, a tight surface ladder, one white pill CTA, generous section rhythm. The terminal survives as a motif: one hero card, one diff panel in the featured project, and a `$` prompt wherever machine output is shown. Nothing glows, nothing floats, no color washes.
+
+## 3. Color
 
 ```
 --color-canvas:          #0d0e14   /* page */
 --color-canvas-soft:     #10111a   /* inset code/diff panels */
---color-surface:         #13141d   /* cards, nav pill */
+--color-surface:         #13141d   /* cards, nav */
 --color-surface-2:       #191b27   /* hover */
 --color-surface-3:       #202232   /* active palette row */
 
@@ -22,93 +28,73 @@ The terminal survives as a motif, not a mechanic: one hero card, one diff panel 
 
 --color-ink:             #c0caf5   /* headings, active text */
 --color-body:            #a9b1d6   /* body text */
---color-mute:            #7f87a8   /* secondary text */
---color-dim:             #565f89   /* metadata, comments */
+--color-mute:            #8b93b3   /* meta, captions, labels */
 
---color-blue:            #7aa2f7   /* primary accent, links, focus */
---color-cyan:            #7dcfff   /* inline code */
---color-purple:          #bb9af7   /* tags */
---color-green:           #9ece6a   /* add, success, prompt */
---color-yellow:          #e0af68   /* changed, warnings, drafts */
---color-orange:          #ff9e64   /* language dots */
---color-red:             #f7768e   /* removed, errors */
+--color-blue:            #7aa2f7   /* the one accent: links, focus, selection */
+--color-green:           #9ece6a   /* additions, success, prompt */
+--color-yellow:          #e0af68   /* changed, warning, draft */
+--color-red:             #f7768e   /* removals, errors */
 ```
 
-Rules: blue is the only action color. Purple marks taxonomy (tags), never buttons. Green/yellow/red appear only on diff numbers, status chips, and prompt glyphs. No gradients except the faint radial washes behind the hero and featured card.
+Rules: one ink-tinted neutral ramp; three text roles; blue is the only accent and covers a few percent of the page. Green, yellow and red are semantic only, on diff numbers, status dots and the prompt. No second hue in the chrome. `mute` is the floor for readable text and stays near 4.5:1 on every surface.
 
-## 3. Typography Rules
+## 4. Type
 
-- **Sans:** Inter (400/500/600). Headlines, body, nav, buttons. Tight tracking on display: `-0.03em` to `-0.04em`.
-- **Mono:** JetBrains Mono (400/500/700). Prompts, metadata, dates, chips, diff tables, code, section indexes.
-- Hero name: 52px mobile / 76px desktop, weight 600.
-- Section titles: 30px mobile / 40px desktop, weight 600.
-- Body: 15px / 1.6. Reading view: 14px / 1.75.
-- Meta and eyebrows: 10–12px mono, uppercase eyebrows tracked `0.16em–0.2em`.
+- **Sans:** Inter (400/500), headings, body, nav, buttons.
+- **Mono:** JetBrains Mono (400/500), prompts, dates, diffs, chips, code, metadata.
+- Scale: 11 (micro mono), 12 (mono meta), 13 (small), 14 (prose), 15 (body), 18 (lead), 20 (contact lead), 24/30 (card and reader titles), 40 (section titles), 52/76 (hero).
+- Sentence case everywhere. No uppercase tracked labels. Negative tracking only on display sizes: `-0.02em` from 40px, `-0.03em` from 56px. Weights 400 to 600, 600 only on the hero name.
 
-## 4. Component Stylings
+## 5. Components
 
-**Buttons**
-- Primary: white/ink fill (`--color-ink`), canvas text, fully rounded pill, 13px/500. Hover: pure white.
-- Secondary: transparent fill, 1px `--color-hairline-strong`, body text. Hover: blue border, ink text.
-- Tertiary: mono text link with `↗`.
+- **Buttons.** Primary: ink fill, canvas text, pill. Secondary: transparent, 1px `hairline-strong`, radius 10. Keycaps radius 4.
+- **Cards.** `surface`, 1px `hairline`, radius 12. Hover: `hairline-strong` + `surface-2`. No shadows on cards; overlays (palette, reader) keep one neutral shadow.
+- **Chips.** None as boxes. Tags and topics are quiet mono text with `#`; statuses are a 1.5px dot plus mono text.
+- **Diff panel.** `canvas-soft` inset, mono. Columns area / +new / -gone / ~changed, tabular, colored by meaning. A change-mix bar (yellow changed, green new, red gone) is the one rich moment, built from the same real counts.
+- **Nav.** Fixed 64px bar, transparent until scroll, then `canvas/85` + blur + hairline. Wordmark `wiyw`, path `~/greyson`, `⌘K` keycap.
+- **Command palette.** `surface`, `hairline-strong`, radius 12, grouped Navigate / Projects / Writing / Elsewhere, active row `surface-3` with a 1px inset highlight.
+- **Writing rows.** Hairline-separated buttons; date mono, title ink, summary mute, tags mute; hover surface and blue title.
+- **Signature prompt.** `$` in green, command in ink, output in mute, cursor as a static blue block.
 
-**Cards**
-- `--color-surface`, 1px `--color-hairline`, radius 12px. Hover: `--color-hairline-strong` + `--color-surface-2`. No shadows except the hero/dialog elevation.
+## 6. Layout
 
-**Chips / tags**
-- Fully rounded, 1px border, mono 10px. Topics use neutral hairline + dim text; statuses use tonal washes (`green/30` border + `green/5` fill).
+- 72rem container, 24px gutters, 32px on desktop.
+- Sections separated by hairlines, 64px vertical padding mobile, 96px desktop.
+- Hero: two columns on `lg` (copy / terminal), single column below, and the hero fills the first screen (`min-h-[100svh]`).
+- Featured project: two columns on `lg` (copy / diff panel).
+- Projects: a 6-column grid with a rhythm, one wide lead card and three compact cards. Not four identical tiles.
+- About: copy and specs left, live GitHub card right.
+- Radius ladder: 4 keycaps, 6 tags and rows, 10 controls, 12 cards and dialogs, pill only for the primary CTA.
 
-**Terminal / diff panels**
-- `--color-canvas-soft`, 1px hairline, mono 11–12px. Prompt `$` in green, command in ink, output in mute, cursor as a blinking blue block. Diff columns: area (body), `+new` green, `-gone` red, `~changed` yellow.
+## 7. Motion
 
-**Nav**
-- Fixed 64px bar, transparent until scroll, then `canvas/85` + backdrop blur + hairline bottom. Wordmark `wiyw` mono, path `~/greyson` dim. Command button: hairline pill with `⌘K` kbd.
+One curve: `cubic-bezier(0.22, 1, 0.36, 1)`, 150ms default. Hover is a color or surface step, and a linked card lifts 2px. The palette and reader fade and rise 6px; the hero enters once on load. No looping motion except the GitHub loading skeleton. No parallax, no tilt, no scale on hover, no blinking cursors.
 
-**Command palette (⌘K)**
-- Centered 12vh from top, max-width 36rem, `--color-surface` panel, `--color-hairline-strong` border, radius 12px. Input row with blue `›`. Grouped results (Navigate / Projects / Writing / Elsewhere), active row `--color-surface-3` with blue icon tile. Footer key hints in dim mono.
+## 8. Responsive
 
-**Writing rows**
-- Full-width button rows separated by hairlines. Date in mono dim (desktop), title ink, summary mute, tags dim. Hover: surface fill, title turns blue.
+- Nav links collapse under `md`; the `⌘K` button stays.
+- Hero stacks copy above the terminal card; the featured diff panel drops below its copy.
+- Writing rows drop the date column under `md`.
+- The reader keeps a sticky header and 20px card padding.
+- Diff tables and code scroll horizontally rather than wrapping.
 
-## 5. Layout Principles
-
-- Container: 72rem max, 24px gutters, 32px on desktop.
-- Sections: 64px vertical padding mobile, 96px desktop, separated by 1px hairlines.
-- Hero: two columns on `lg` (copy / terminal card), single column below.
-- Featured project: two columns on `lg` (copy / diff panel), diff below copy on mobile.
-- Grids: project cards 2-up on `md`; about 2-up on `lg`.
-- Radius ladder: 6px controls, 12px cards/dialogs, full pills.
-
-## 6. Depth & Elevation
-
-Flat by default: border + tonal shift only. The surface ladder is `canvas → canvas-soft → surface → surface-2 → surface-3`. Elevation is reserved for the hero terminal card and overlays (palette, post reader): large soft black shadows, 1px strong hairline, backdrop blur on the scrim. No glows, no scale-on-hover.
-
-## 7. Do's and Don'ts
+## 9. Do / Don't
 
 **Do**
-- Keep one accent for action and let Tokyo Night syntax colors do the rest.
-- Use mono for anything that reads as data: dates, diffs, prompts, indexes, chips.
-- Show real content: real diff numbers, real firmware versions, real repo names.
-- Use 1px hairlines and tonal surfaces to separate, not shadows.
-- Preserve the prompt motif in exactly three places: hero, featured diff, footer hint.
+- Keep one accent for action and let semantic colors do the rest.
+- Use mono for anything that reads as data.
+- Show real content: real diff numbers, firmware versions, repo names.
+- Separate with hairlines and surface steps, not shadows.
 
 **Don't**
-- Rebuild the whole site as a fake shell; the terminal is seasoning.
-- Mix in a third typeface.
-- Use blue and purple interchangeably, or put purple on interactive controls.
-- Add light-mode sections, gradients beyond the faint radial washes, or drop shadows on cards.
-- Hardcode scores or activity that the GitHub API already provides.
+- Rebuild the site as a fake shell.
+- Mix a third typeface.
+- Put a second hue in the chrome.
+- Add gradient washes, glows, or gradient text.
+- Hardcode GitHub data the API already provides.
 
-## 8. Responsive Behavior
+## 10. Agent Prompt Guide
 
-- Nav links collapse under `md`; the `⌘K` button remains.
-- Hero terminal card stacks below the copy; the radial wash is clipped by `overflow-hidden`.
-- Diff tables and code scroll horizontally rather than wrapping.
-- Writing rows drop the date column under `md` and keep title/summary/read affordance.
-- Post reader goes full-bleed-ish: 16px page gutters, 20px card padding, sticky header.
+Bias: near-black `#0d0e14`, ink `#c0caf5`, three text roles from one ramp, one blue `#7aa2f7` accent, semantic green/yellow/red only in diffs and statuses, Inter headlines, JetBrains Mono for all data, 1px hairlines, 12px cards, one white pill CTA, terminal as motif only, `⌘K` palette, jb-research featured, a wide-plus-compact project rhythm.
 
-## 9. Agent Prompt Guide
-
-Bias: near-black `#0d0e14` canvas with `#c0caf5` ink, Tokyo Night accents led by `#7aa2f7` blue, Inter headlines and JetBrains Mono for all machine/data surfaces, 1px hairline borders, 12px card radius, white pill CTA, terminal as a motif in hero and featured diff only, `⌘K` palette as the interaction signature, jb-research as the hero project.
-
-Reject: full-screen shell emulators, neon glows, gradient text, glassmorphism, multi-typeface mixing, purple action buttons, light-mode intrusions, fabricated metrics.
+Reject: shell emulators, neon, gradients, glassmorphism, uppercase tracked eyebrows, emoji icons, purple action colors, fabricated metrics, looping decorative motion.

@@ -8,7 +8,6 @@ interface Command {
   group: 'navigate' | 'projects' | 'writing' | 'elsewhere'
   label: string
   hint?: string
-  icon: string
   run: () => void
 }
 
@@ -45,17 +44,16 @@ export default function CommandPalette({
 
   const commands = useMemo<Command[]>(() => {
     const navigate: Command[] = [
-      { id: 'nav-work', group: 'navigate', label: 'Work', hint: 'section', icon: '~/', run: () => scrollToSection('work') },
-      { id: 'nav-writing', group: 'navigate', label: 'Writing', hint: 'section', icon: '~/', run: () => scrollToSection('writing') },
-      { id: 'nav-about', group: 'navigate', label: 'About', hint: 'section', icon: '~/', run: () => scrollToSection('about') },
-      { id: 'nav-contact', group: 'navigate', label: 'Contact', hint: 'section', icon: '~/', run: () => scrollToSection('contact') },
+      { id: 'nav-work', group: 'navigate', label: 'Work', hint: 'section', run: () => scrollToSection('work') },
+      { id: 'nav-writing', group: 'navigate', label: 'Writing', hint: 'section', run: () => scrollToSection('writing') },
+      { id: 'nav-about', group: 'navigate', label: 'About', hint: 'section', run: () => scrollToSection('about') },
+      { id: 'nav-contact', group: 'navigate', label: 'Contact', hint: 'section', run: () => scrollToSection('contact') },
     ]
     const projectCommands: Command[] = projects.map((project) => ({
       id: `project-${project.id}`,
       group: 'projects',
       label: project.name,
       hint: project.language,
-      icon: '{}',
       run: () => openUrl(project.href),
     }))
     const writing: Command[] = posts.map((post) => ({
@@ -63,7 +61,6 @@ export default function CommandPalette({
       group: 'writing',
       label: post.title,
       hint: post.draft ? 'draft' : post.date,
-      icon: '#',
       run: () => onOpenPost(post.slug),
     }))
     const elsewhere: Command[] = [
@@ -72,7 +69,6 @@ export default function CommandPalette({
         group: 'elsewhere',
         label: 'GitHub · wiyw',
         hint: 'github.com',
-        icon: '↗',
         run: () => openUrl(profile.github),
       },
       {
@@ -80,7 +76,6 @@ export default function CommandPalette({
         group: 'elsewhere',
         label: `Discord · ${profile.discord}`,
         hint: 'profile',
-        icon: '↗',
         run: () => openUrl(profile.discordUrl),
       },
       {
@@ -88,7 +83,6 @@ export default function CommandPalette({
         group: 'elsewhere',
         label: 'jb-research · diff reports',
         hint: 'repo',
-        icon: '↗',
         run: () => openUrl('https://github.com/wiyw/jb-research-analysis'),
       },
     ]
@@ -167,9 +161,6 @@ export default function CommandPalette({
         className="animate-palette w-full max-w-xl overflow-hidden rounded-xl border border-hairline-strong bg-surface shadow-[0_32px_120px_-20px_rgba(0,0,0,0.9)]"
       >
         <div className="flex items-center gap-3 border-b border-hairline px-4">
-          <span aria-hidden="true" className="font-mono text-[12px] text-blue">
-            ›
-          </span>
           <input
             ref={inputRef}
             value={query}
@@ -178,19 +169,17 @@ export default function CommandPalette({
               setActive(0)
             }}
             onKeyDown={onInputKeyDown}
-            placeholder="Jump to a project, post, or section…"
-            className="h-12 min-w-0 flex-1 bg-transparent text-[14px] text-ink placeholder:text-dim focus:outline-none"
+            placeholder="Jump to a project, post, or section"
+            className="h-12 min-w-0 flex-1 bg-transparent text-[14px] text-ink placeholder:text-mute focus:outline-none"
             aria-label="Search commands"
           />
-          <kbd className="rounded border border-hairline px-1.5 py-0.5 font-mono text-[9.5px] text-dim">esc</kbd>
+          <kbd className="rounded border border-hairline px-1.5 py-0.5 font-mono text-[11px] text-mute">esc</kbd>
         </div>
 
         <div ref={listRef} className="max-h-[52vh] overflow-y-auto p-2">
           {grouped.map(({ group, items }) => (
             <div key={group} className="mb-1">
-              <div className="px-2 py-1.5 font-mono text-[9.5px] uppercase tracking-[0.16em] text-dim">
-                {groupLabels[group]}
-              </div>
+              <div className="px-2.5 py-1.5 font-mono text-[11px] text-mute">{groupLabels[group]}</div>
               {items.map((command) => {
                 const index = filtered.indexOf(command)
                 const isActive = index === active
@@ -201,25 +190,15 @@ export default function CommandPalette({
                     data-active={isActive}
                     onMouseEnter={() => setActive(index)}
                     onClick={() => run(command)}
-                    className={`flex w-full items-center gap-3 rounded-md px-2 py-2 text-left text-[13px] transition-colors ${
-                      isActive ? 'bg-surface-3 text-ink' : 'text-body'
+                    className={`flex w-full items-center gap-3 rounded-md px-2.5 py-2 text-left text-[13px] transition-colors ${
+                      isActive
+                        ? 'bg-surface-3 text-ink shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]'
+                        : 'text-body'
                     }`}
                   >
-                    <span
-                      className={`grid h-6 w-6 shrink-0 place-items-center rounded border font-mono text-[10px] ${
-                        isActive ? 'border-blue/40 bg-blue/10 text-blue' : 'border-hairline text-dim'
-                      }`}
-                    >
-                      {command.icon}
-                    </span>
                     <span className="min-w-0 flex-1 truncate">{command.label}</span>
                     {command.hint && (
-                      <span className="shrink-0 font-mono text-[9.5px] text-dim">{command.hint}</span>
-                    )}
-                    {isActive && (
-                      <span aria-hidden="true" className="font-mono text-[10px] text-dim">
-                        ↵
-                      </span>
+                      <span className="shrink-0 font-mono text-[11px] text-mute">{command.hint}</span>
                     )}
                   </button>
                 )
@@ -228,13 +207,13 @@ export default function CommandPalette({
           ))}
 
           {filtered.length === 0 && (
-            <div className="px-3 py-10 text-center font-mono text-[11px] text-dim">
+            <div className="px-3 py-10 text-center font-mono text-[12px] text-mute">
               nothing matches “{query}”
             </div>
           )}
         </div>
 
-        <div className="flex items-center gap-4 border-t border-hairline px-4 py-2 font-mono text-[9.5px] text-dim">
+        <div className="flex items-center gap-4 border-t border-hairline px-4 py-2 font-mono text-[11px] text-mute">
           <span>↑↓ navigate</span>
           <span>↵ open</span>
           <span className="ml-auto">wiyw ~ command</span>
