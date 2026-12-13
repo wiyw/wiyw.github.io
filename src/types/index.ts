@@ -10,6 +10,12 @@ export interface ProjectLink {
   href: string
 }
 
+export interface Advisory {
+  cve: string
+  component: string
+  fixed: string
+}
+
 export interface Project {
   id: string
   name: string
@@ -23,6 +29,7 @@ export interface Project {
   meta?: Array<[string, string]>
   stats?: ProjectStat[]
   pipeline?: string[]
+  advisories?: Advisory[]
 }
 
 export interface PostMeta {

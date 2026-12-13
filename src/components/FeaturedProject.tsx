@@ -148,6 +148,29 @@ export default function FeaturedProject() {
               </a>
             ))}
           </div>
+
+          {project.advisories && project.advisories.length > 0 && (
+            <div className="mt-6">
+              <div className="font-mono text-[11px] text-mute">advisories</div>
+              <div className="mt-2 grid grid-cols-[auto_1fr_auto] gap-x-4 border-t border-hairline pt-1.5 font-mono text-[11px]">
+                <span className="text-mute">cve</span>
+                <span className="text-mute">component</span>
+                <span className="text-right text-mute">fixed</span>
+                {project.advisories.map((advisory) => (
+                  <div key={advisory.cve} className="contents">
+                    <a
+                      href="#/writing/hevc-layer-id"
+                      className="text-blue underline-offset-4 transition-colors hover:text-ink hover:underline"
+                    >
+                      {advisory.cve}
+                    </a>
+                    <span className="text-body">{advisory.component}</span>
+                    <span className="text-right text-body tabular-nums">{advisory.fixed}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
 
         <div className="border-t border-hairline bg-canvas-soft lg:border-t-0 lg:border-l">

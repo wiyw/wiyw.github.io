@@ -1,13 +1,13 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { GithubData, GithubEvent, GithubHook, GithubRepo, GithubState, GithubUser } from '../types'
 
-const CACHE_KEY = 'wiyw:github:v2'
-const TTL = 10 * 60 * 1000
+const CACHE_KEY = 'wiyw:github:v3'
+const TTL = 12 * 60 * 1000
 const API = 'https://api.github.com/users/wiyw'
 
 function readCache(allowStale = false): GithubData | null {
   try {
-    const raw = sessionStorage.getItem(CACHE_KEY)
+    const raw = localStorage.getItem(CACHE_KEY)
     if (!raw) return null
     const data = JSON.parse(raw) as GithubData
     if (!allowStale && Date.now() - data.fetchedAt > TTL) return null
@@ -19,7 +19,7 @@ function readCache(allowStale = false): GithubData | null {
 
 function writeCache(data: GithubData): void {
   try {
-    sessionStorage.setItem(CACHE_KEY, JSON.stringify(data))
+    localStorage.setItem(CACHE_KEY, JSON.stringify(data))
   } catch {
     // storage can be unavailable (private mode); the fetch still worked
   }

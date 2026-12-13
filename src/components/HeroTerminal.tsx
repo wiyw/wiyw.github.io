@@ -1,0 +1,167 @@
+import { useRef, useState, type FormEvent, type KeyboardEvent } from 'react'
+import { neofetchSpecs, profile } from '../data/profile'
+import { projects } from '../data/projects'
+import { posts } from '../content/blog'
+
+type Line = { id: number; kind: 'command' | 'output'; text: string }
+
+const specs = neofetchSpecs.map((spec) => `${spec.key.padEnd(8)}${spec.value}`).join('\n')
+const spec = (key: string) => neofetchSpecs.find((entry) => entry.key === key)?.value ?? ''
+const projectNames = projects.map((project) => project.name).join('  ')
+const cve = 'CVE-2026-112415  AppleAVD (vid.hevc)  fixed in 27.2 (24B119)'
+
+const responses: Record<string, string[]> = {
+  help: [
+    'help       this list',
+    'ls         what is here',
+    'cat <f>    about · contact · cve · rice',
+    'neofetch   machine and rice',
+    'projects   project index',
+    'writing    posts',
+    'clear      wipe the screen',
+  ],
+  ls: ['about.txt  contact.txt  cve.txt  rice.txt'],
+  neofetch: [specs],
+  projects: [projectNames],
+  writing: posts.map((post) => `${post.slug}${post.draft ? '  (wip)' : ''}`),
+  whoami: [`${profile.name} (${profile.handle}) · reverse engineer`],
+}
+
+function respond(name: string, arg: string): string[] {
+  if (name === 'cat') {
+    switch (arg) {
+      case 'about.txt':
+        return [`${profile.name} (${profile.handle}) · reverse engineer`, 'iOS firmware · patch diffing · CVEs', spec('loc')]
+      case 'contact.txt':
+        return [`github   ${profile.github}`, `discord  @${profile.discord}`, 'web      wiyw.github.io']
+      case 'cve.txt':
+        return [cve]
+      case 'rice.txt':
+        return [spec('rice')]
+      default:
+        return [`cat: ${arg || '?'}: no such file`]
+    }
+  }
+  if (name in responses) return responses[name]
+  if (!name) return []
+  return [`command not found: ${name} · try help`]
+}
+
+const initial: Line[] = [
+  { id: 0, kind: 'command', text: 'neofetch' },
+  { id: 1, kind: 'output', text: specs },
+  { id: 2, kind: 'command', text: 'cat rice.txt' },
+  { id: 3, kind: 'output', text: spec('rice') },
+  { id: 4, kind: 'command', text: 'ls ~/projects' },
+  { id: 5, kind: 'output', text: projectNames },
+]
+
+export default function HeroTerminal() {
+  const [lines, setLines] = useState<Line[]>(initial)
+  const [input, setInput] = useState('')
+  const [history, setHistory] = useState<string[]>([])
+  const [historyIndex, setHistoryIndex] = useState(-1)
+  const outputRef = useRef<HTMLDivElement>(null)
+  const idRef = useRef(initial.length)
+
+  function scrollToEnd() {
+    requestAnimationFrame(() => {
+      const node = outputRef.current
+      if (node) node.scrollTop = node.scrollHeight
+    })
+  }
+
+  function submit(event: FormEvent) {
+    event.preventDefault()
+    const raw = input.trim()
+    if (!raw) return
+    const [name, ...rest] = raw.split(/\s+/)
+    const command = name.toLowerCase()
+    const arg = rest.join(' ').toLowerCase()
+
+    if (command === 'clear') {
+      setLines([])
+    } else {
+      const output = respond(command, arg)
+      setLines((previous) => [
+        ...previous,
+        { id: idRef.current++, kind: 'command', text: raw },
+        ...output.map((text) => ({ id: idRef.current++, kind: 'output' as const, text })),
+      ])
+    }
+
+    setHistory((previous) => [raw, ...previous])
+    setHistoryIndex(-1)
+    setInput('')
+    scrollToEnd()
+  }
+
+  function onKeyDown(event: KeyboardEvent<HTMLInputElement>) {
+    if (event.key === 'ArrowUp') {
+      event.preventDefault()
+      const next = Math.min(historyIndex + 1, history.length - 1)
+      if (history[next] !== undefined) {
+        setHistoryIndex(next)
+        setInput(history[next])
+      }
+    } else if (event.key === 'ArrowDown') {
+      event.preventDefault()
+      const next = historyIndex - 1
+      if (next < 0) {
+        setHistoryIndex(-1)
+        setInput('')
+      } else {
+        setHistoryIndex(next)
+        setInput(history[next])
+      }
+    }
+  }
+
+  return (
+    <div className="overflow-hidden rounded-xl border border-hairline bg-surface">
+      <div className="flex items-center gap-2 border-b border-hairline px-4 py-2.5">
+        <span className="h-2 w-2 rounded-full bg-red/70" />
+        <span className="h-2 w-2 rounded-full bg-yellow/70" />
+        <span className="h-2 w-2 rounded-full bg-green/70" />
+        <span className="ml-2 font-mono text-[11px] text-mute">greyson@mac: ~</span>
+        <span className="ml-auto font-mono text-[11px] text-mute">zsh · try help</span>
+      </div>
+
+      <div
+        ref={outputRef}
+        className="max-h-[300px] space-y-1 overflow-y-auto p-4 font-mono text-[12px] leading-relaxed md:p-5"
+      >
+        {lines.map((line) =>
+          line.kind === 'command' ? (
+            <div key={line.id} className="flex items-baseline gap-1.5">
+              <span className="text-green">$</span>
+              <span className="text-ink">{line.text}</span>
+            </div>
+          ) : (
+            <div key={line.id} className="whitespace-pre-wrap pb-2 text-mute">
+              {line.text}
+            </div>
+          ),
+        )}
+      </div>
+
+      <form
+        onSubmit={submit}
+        className="flex items-baseline gap-1.5 border-t border-hairline px-4 py-3 font-mono text-[12px] md:px-5"
+      >
+        <span className="text-green">$</span>
+        <input
+          value={input}
+          onChange={(event) => setInput(event.target.value)}
+          onKeyDown={onKeyDown}
+          placeholder="help"
+          aria-label="Terminal command"
+          autoComplete="off"
+          autoCapitalize="off"
+          spellCheck={false}
+          className="min-w-0 flex-1 bg-transparent text-ink caret-blue placeholder:text-hairline-strong focus:outline-none"
+        />
+      </form>
+    </div>
+  )
+}

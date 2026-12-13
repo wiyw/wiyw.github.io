@@ -11,12 +11,21 @@ const links = [
 
 export default function Nav({ onOpenPalette }: { onOpenPalette: () => void }) {
   const [scrolled, setScrolled] = useState(false)
+  const [active, setActive] = useState('')
   const [menuOpen, setMenuOpen] = useState(false)
   const menuRef = useRef<HTMLDivElement>(null)
   useFocusTrap(menuRef, menuOpen)
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8)
+    const onScroll = () => {
+      setScrolled(window.scrollY > 8)
+      const current = links.reduce((found, link) => {
+        const section = document.getElementById(link.href.slice(1))
+        return section && section.getBoundingClientRect().top <= 140 ? link.href : found
+      }, '')
+      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2
+      setActive(atBottom ? links[links.length - 1].href : current)
+    }
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
@@ -55,7 +64,10 @@ export default function Nav({ onOpenPalette }: { onOpenPalette: () => void }) {
             <a
               key={link.href}
               href={link.href}
-              className="rounded-md px-3 py-1.5 text-[13px] text-mute transition-colors hover:bg-surface-2 hover:text-ink"
+              aria-current={active === link.href ? 'true' : undefined}
+              className={`rounded-md px-3 py-1.5 text-[13px] transition-colors hover:bg-surface-2 hover:text-ink ${
+                active === link.href ? 'bg-surface-2 text-ink' : 'text-mute'
+              }`}
             >
               {link.label}
             </a>

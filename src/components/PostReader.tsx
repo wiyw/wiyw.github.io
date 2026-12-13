@@ -77,7 +77,7 @@ export default function PostReader({ post, onClose }: { post: Post; onClose: () 
               {post.draft && <span className="text-yellow">draft</span>}
             </div>
             <div className="mt-7 border-t border-hairline pt-5">
-              <MarkdownPost>{post.body}</MarkdownPost>
+              <MarkdownPost>{post.body.replace(/^\s*#\s+.+\r?\n/, '')}</MarkdownPost>
             </div>
           </div>
         </article>

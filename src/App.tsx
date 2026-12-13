@@ -25,7 +25,11 @@ export default function App() {
   useEffect(() => {
     const onPop = () => setPost(postFromLocation())
     window.addEventListener('popstate', onPop)
-    return () => window.removeEventListener('popstate', onPop)
+    window.addEventListener('hashchange', onPop)
+    return () => {
+      window.removeEventListener('popstate', onPop)
+      window.removeEventListener('hashchange', onPop)
+    }
   }, [])
 
   const openPost = useCallback((slug: string) => {

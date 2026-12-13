@@ -14,7 +14,7 @@ export interface Spec {
 }
 
 export const neofetchSpecs: Spec[] = [
-  { key: 'os', value: 'macOS · Arch Linux' },
+  { key: 'os', value: 'macOS · Arch Linux · NixOS' },
   { key: 'wm', value: 'Aqua · Hyprland' },
   { key: 'shell', value: 'zsh + powerlevel10k' },
   { key: 'term', value: 'rex · kitty' },

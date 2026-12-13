@@ -21,6 +21,7 @@ export const projects: Project[] = [
       ['entry', 'scripts/setup.sh'],
     ],
     pipeline: ['setup', 'fetch IPSWs', 'extract dylibs', 'diff builds', 'decompile', 'device sweep'],
+    advisories: [{ cve: 'CVE-2026-112415', component: 'AppleAVD · vid.hevc', fixed: '27.2 (24B119)' }],
     stats: [
       { area: 'filesystem', added: 78, removed: 18, updated: 2006 },
       { area: 'SystemOS', added: 0, removed: 2, updated: 15 },
@@ -64,7 +65,7 @@ export const projects: Project[] = [
     language: 'Shell',
     tagline: 'A Yocto layer for the Arduino UNO Q, tuned for llama.cpp on Adreno 702',
     description:
-      'Yocto layer for the Arduino UNO Q (QRB2210): sysvinit, read-only, USB-SSH image tuned for llama.cpp on Adreno 702 + Cortex-A53.',
+      'QRB2210 · sysvinit · read-only · USB-SSH image · Adreno 702 + Cortex-A53, tuned for llama.cpp.',
     href: 'https://github.com/wiyw/unoq-llm',
     topics: ['yocto', 'arduino', 'llama.cpp', 'arm'],
   },

@@ -8,7 +8,14 @@ export default function Writing({ onOpenPost }: { onOpenPost: (slug: string) => 
       id="writing"
       index="02"
       title="Writing"
-      aside="Notes from the firmware side, occasionally about ricing"
+      aside={
+        <>
+          Notes from the firmware side, occasionally about ricing ·{' '}
+          <a href="/rss.xml" className="underline-offset-4 transition-colors hover:text-ink hover:underline">
+            rss ↗
+          </a>
+        </>
+      }
     >
       <ul className="border-t border-hairline">
         {posts.map((post) => (
@@ -36,13 +43,12 @@ export default function Writing({ onOpenPost }: { onOpenPost: (slug: string) => 
                 </span>
               </span>
               <span className="font-mono text-[11px] text-mute transition-colors group-hover:text-ink">
-                read →
+                {post.draft ? 'wip' : 'read →'}
               </span>
             </button>
           </li>
         ))}
       </ul>
-      <p className="mt-4 font-mono text-[11px] text-mute">new .md files in src/content/blog show up automatically</p>
     </Section>
   )
 }

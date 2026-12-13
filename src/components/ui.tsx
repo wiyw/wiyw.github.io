@@ -10,7 +10,7 @@ export function Section({
   id: string
   index: string
   title: string
-  aside?: string
+  aside?: ReactNode
   children: ReactNode
 }) {
   return (

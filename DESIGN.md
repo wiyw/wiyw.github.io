@@ -53,8 +53,8 @@ Rules: one ink-tinted neutral ramp; three text roles; blue is the only accent an
 - **Diff panel.** `canvas-soft` inset, mono. Columns area / +new / -gone / ~changed, tabular, colored by meaning. A change-mix bar (yellow changed, green new, red gone) is its rich moment, built from the same real counts.
 - **Nav.** Fixed 64px bar, transparent until scroll, then `canvas/85` + blur + hairline. Wordmark `wiyw`, path `~/greyson`, `⌘K` keycap.
 - **Command palette.** `surface`, `hairline-strong`, radius 12, grouped Navigate / Projects / Writing / Elsewhere, active row `surface-3` with a 1px inset highlight.
-- **Writing rows.** Hairline-separated buttons; date mono, title ink, summary mute, tags mute; hover surface and blue title.
-- **Signature prompt.** `$` in green, command in ink, output in mute, cursor as a static blue block.
+- **Writing rows.** Hairline-separated buttons; date mono, title ink, summary mute, tags mute; hover surface and blue title. Drafts read `wip`; the section aside carries `rss ↗`, and `/rss.xml` is generated at build from the published posts.
+- **Signature prompt.** `$` in green, command in ink, output in mute, cursor as a static blue block. The hero terminal is interactive: `help`, `ls`, `cat <file>`, `neofetch`, `projects`, `writing`, `clear`, with `↑`/`↓` history.
 
 ## 6. Layout
 

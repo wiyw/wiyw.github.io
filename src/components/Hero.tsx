@@ -1,13 +1,5 @@
 import { profile } from '../data/profile'
-
-function Prompt({ children }: { children: string }) {
-  return (
-    <div className="flex items-baseline gap-1.5">
-      <span className="text-green">$</span>
-      <span className="text-ink">{children}</span>
-    </div>
-  )
-}
+import HeroTerminal from './HeroTerminal'
 
 export default function Hero() {
   return (
@@ -69,44 +61,7 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className="overflow-hidden rounded-xl border border-hairline bg-surface">
-          <div className="flex items-center gap-2 border-b border-hairline px-4 py-2.5">
-            <span className="h-2 w-2 rounded-full bg-red/70" />
-            <span className="h-2 w-2 rounded-full bg-yellow/70" />
-            <span className="h-2 w-2 rounded-full bg-green/70" />
-            <span className="ml-2 font-mono text-[11px] text-mute">greyson@mac: ~</span>
-            <span className="ml-auto font-mono text-[11px] text-mute">zsh</span>
-          </div>
-          <div className="space-y-1.5 p-4 font-mono text-[12px] leading-relaxed md:p-5">
-            <Prompt>whoami</Prompt>
-            <div className="pb-2 text-mute">
-              greyson <span className="text-hairline-strong">·</span> reverse engineer
-            </div>
-            <Prompt>cat focus.txt</Prompt>
-            <div className="pb-2 text-mute">
-              iOS RE <span className="text-hairline-strong">/</span> patch diffing{' '}
-              <span className="text-hairline-strong">/</span> CVEs
-            </div>
-            <Prompt>ls ~/projects</Prompt>
-            <div className="grid grid-cols-2 gap-x-4 pb-2 text-mute">
-              <span className="text-ink">jb-research</span>
-              <span>inversionstudios</span>
-              <span>lfs-build</span>
-              <span>SekaiPop</span>
-              <span>unoq-llm</span>
-              <span className="text-hairline-strong">…</span>
-            </div>
-            <Prompt>cat rice.txt</Prompt>
-            <div className="pb-1 text-mute">
-              Tokyo Night <span className="text-hairline-strong">·</span> Hyprland{' '}
-              <span className="text-hairline-strong">·</span> kitty
-            </div>
-            <div className="flex items-baseline gap-1.5 pt-1">
-              <span className="text-green">$</span>
-              <span className="inline-block h-3.5 w-[7px] bg-blue" />
-            </div>
-          </div>
-        </div>
+        <HeroTerminal />
       </div>
     </section>
   )

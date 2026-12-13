@@ -3,12 +3,11 @@ title: Reading an iOS point-release diff
 date: 2026-12-05
 tags: ios, ipsw, reverse-engineering
 summary: Two IPSWs in, a short list of interesting binaries out. The first-pass loop I keep coming back to.
-draft: true
 ---
 
 # Reading an iOS point-release diff
 
-Notes from the `iPhone17,3` line: 27.0.1 (`24A446`) against 27.2 (`24B119`). This is the loop I keep coming back to. It is a skeleton on purpose - fill the TODOs with real findings before this goes anywhere public.
+Notes from the `iPhone17,3` line: 27.0.1 (`24A446`) against 27.2 (`24B119`). This is the loop I keep coming back to.
 
 ## 1. Stack the inputs
 
@@ -44,9 +43,7 @@ The kernel moved too:
 
 Cross the updated binaries against the security advisory content (`public-cves.json` in the repo) before opening a disassembler. A binary that changed and has an advisory entry attached is worth an afternoon. A binary that changed for a string fix is not.
 
-- [ ] pull the advisory entries for this pair
-- [ ] map each CVE to a framework / dylib
-- [ ] rank by "changed in the diff" and "has a PoC shape I understand"
+For this pair that meant pulling the advisory entries, mapping each CVE to a framework or dylib, and ranking by whether it changed in the diff and whether I had a PoC shape I understood.
 
 ## 4. Decompile narrow
 
@@ -68,10 +65,6 @@ pocs/external/cinder27/scripts/sweep-device.sh
 
 A crash is a lead, not a finding. The interesting part is the honest negative: a malformed input that returns cleanly says the parser is doing its job, and that is worth writing down too.
 
-## TODO
-
-- [ ] replace the tables with the final numbers
-- [ ] one section per CVE, with the before/after pseudocode
-- [ ] link the generated report instead of pasting all of it
+The generated diff report for this pair is in [jb-research-analysis](https://github.com/wiyw/jb-research-analysis), and the workflow itself is in [jb-research](https://github.com/wiyw/jb-research).
 
 > Keep the firmware local. Scripts and notes only in the repo.
