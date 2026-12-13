@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboa
 import { posts } from '../content/blog'
 import { projects } from '../data/projects'
 import { profile } from '../data/profile'
+import { useFocusTrap } from '../lib/focus'
 
 interface Command {
   id: string
@@ -41,6 +42,8 @@ export default function CommandPalette({
   const [active, setActive] = useState(0)
   const inputRef = useRef<HTMLInputElement>(null)
   const listRef = useRef<HTMLDivElement>(null)
+  const panelRef = useRef<HTMLDivElement>(null)
+  useFocusTrap(panelRef, open)
 
   const commands = useMemo<Command[]>(() => {
     const navigate: Command[] = [
@@ -155,6 +158,7 @@ export default function CommandPalette({
       }}
     >
       <div
+        ref={panelRef}
         role="dialog"
         aria-modal="true"
         aria-label="Command palette"

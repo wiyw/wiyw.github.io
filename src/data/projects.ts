@@ -16,8 +16,11 @@ export const projects: Project[] = [
       ['device', 'iPhone17,3 · vresearch101'],
       ['diff', '27.0.1 (24A446) → 27.2 (24B119)'],
       ['stack', 'ipsw · Zword · Cutter · vphone'],
+      ['host', 'macOS 15+ · Apple Silicon'],
+      ['disk', '40 GB+ free'],
       ['entry', 'scripts/setup.sh'],
     ],
+    pipeline: ['setup', 'fetch IPSWs', 'extract dylibs', 'diff builds', 'decompile', 'device sweep'],
     stats: [
       { area: 'filesystem', added: 78, removed: 18, updated: 2006 },
       { area: 'SystemOS', added: 0, removed: 2, updated: 15 },
@@ -26,15 +29,14 @@ export const projects: Project[] = [
     ],
   },
   {
-    id: 'horizon',
-    name: 'horizon',
-    language: 'Rust',
-    tagline: 'Minecraft: Java Edition, rewritten from scratch in Rust.',
+    id: 'inversionstudios',
+    name: 'Inversion Studios',
+    tagline: 'Real estate photography and 3D modeling.',
     description:
-      'A from-scratch reimplementation of Minecraft: Java Edition. 281 differential harnesses keep the Rust code honest against vanilla behavior. Get it through the Horizon launcher.',
-    href: 'https://github.com/wiyw/horizon',
-    links: [{ label: 'playhorizon.dev', href: 'https://playhorizon.dev' }],
-    topics: ['rust', 'minecraft', 'game-server'],
+      'A studio for real estate photography and 3D modeling. The site is inversionstudios.github.io.',
+    href: 'https://github.com/InversionStudios',
+    links: [{ label: 'inversionstudios.github.io', href: 'https://inversionstudios.github.io' }],
+    topics: ['real-estate', 'photography', '3d', 'studio'],
   },
   {
     id: 'lfs-build',
@@ -57,14 +59,14 @@ export const projects: Project[] = [
     topics: ['quickshell', 'qml', 'ricing'],
   },
   {
-    id: 'nixos-config',
-    name: 'nixos-config',
-    language: 'Nix',
-    tagline: 'NixOS + Hyprland, macOS-styled with an Interstellar twist',
+    id: 'unoq-llm',
+    name: 'unoq-llm',
+    language: 'Shell',
+    tagline: 'A Yocto layer for the Arduino UNO Q, tuned for llama.cpp on Adreno 702',
     description:
-      'Flake-based NixOS config: Hyprland, Waybar, Stylix, AGS widgets, and a Tokyo Night lock screen. swww for static walls, mpvpaper when they should move.',
-    href: 'https://github.com/wiyw/nixos-config',
-    topics: ['nixos', 'hyprland', 'dotfiles'],
+      'Yocto layer for the Arduino UNO Q (QRB2210): sysvinit, read-only, USB-SSH image tuned for llama.cpp on Adreno 702 + Cortex-A53.',
+    href: 'https://github.com/wiyw/unoq-llm',
+    topics: ['yocto', 'arduino', 'llama.cpp', 'arm'],
   },
 ]
 

@@ -31,6 +31,8 @@ export default function Writing({ onOpenPost }: { onOpenPost: (slug: string) => 
                   {post.tags.map((tag) => (
                     <span key={tag}>#{tag}</span>
                   ))}
+                  <span className="text-hairline-strong">·</span>
+                  <span>~{Math.max(2, Math.round(post.body.trim().split(/\s+/).length / 200))} min</span>
                 </span>
               </span>
               <span className="font-mono text-[11px] text-mute transition-colors group-hover:text-ink">

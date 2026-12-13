@@ -50,7 +50,7 @@ Rules: one ink-tinted neutral ramp; three text roles; blue is the only accent an
 - **Buttons.** Primary: ink fill, canvas text, pill. Secondary: transparent, 1px `hairline-strong`, radius 10. Keycaps radius 4.
 - **Cards.** `surface`, 1px `hairline`, radius 12. Hover: `hairline-strong` + `surface-2`. No shadows on cards; overlays (palette, reader) keep one neutral shadow.
 - **Chips.** None as boxes. Tags and topics are quiet mono text with `#`; statuses are a 1.5px dot plus mono text.
-- **Diff panel.** `canvas-soft` inset, mono. Columns area / +new / -gone / ~changed, tabular, colored by meaning. A change-mix bar (yellow changed, green new, red gone) is the one rich moment, built from the same real counts.
+- **Diff panel.** `canvas-soft` inset, mono. Columns area / +new / -gone / ~changed, tabular, colored by meaning. A change-mix bar (yellow changed, green new, red gone) is its rich moment, built from the same real counts.
 - **Nav.** Fixed 64px bar, transparent until scroll, then `canvas/85` + blur + hairline. Wordmark `wiyw`, path `~/greyson`, `⌘K` keycap.
 - **Command palette.** `surface`, `hairline-strong`, radius 12, grouped Navigate / Projects / Writing / Elsewhere, active row `surface-3` with a 1px inset highlight.
 - **Writing rows.** Hairline-separated buttons; date mono, title ink, summary mute, tags mute; hover surface and blue title.

@@ -35,6 +35,14 @@ export default function Hero() {
             Linux more than I should.
           </p>
 
+          <div className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[12px] text-mute tabular-nums">
+            <span className="text-body">iPhone17,3</span>
+            <span className="text-hairline-strong">·</span>
+            <span>27.0.1 (24A446)</span>
+            <span className="text-hairline-strong">→</span>
+            <span>27.2 (24B119)</span>
+          </div>
+
           <div className="mt-9 flex flex-wrap items-center gap-3">
             <a
               href="#work"
@@ -82,10 +90,10 @@ export default function Hero() {
             <Prompt>ls ~/projects</Prompt>
             <div className="grid grid-cols-2 gap-x-4 pb-2 text-mute">
               <span className="text-ink">jb-research</span>
-              <span>horizon</span>
+              <span>inversionstudios</span>
               <span>lfs-build</span>
               <span>SekaiPop</span>
-              <span>nixos-config</span>
+              <span>unoq-llm</span>
               <span className="text-hairline-strong">…</span>
             </div>
             <Prompt>cat rice.txt</Prompt>

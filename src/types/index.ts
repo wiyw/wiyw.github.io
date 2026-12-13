@@ -13,7 +13,7 @@ export interface ProjectLink {
 export interface Project {
   id: string
   name: string
-  language: string
+  language?: string
   featured?: boolean
   tagline: string
   description: string
@@ -22,6 +22,7 @@ export interface Project {
   topics: string[]
   meta?: Array<[string, string]>
   stats?: ProjectStat[]
+  pipeline?: string[]
 }
 
 export interface PostMeta {

@@ -1,3 +1,5 @@
+import { profile } from '../data/profile'
+
 export default function Footer() {
   return (
     <footer className="border-t border-hairline">
@@ -7,10 +9,26 @@ export default function Footer() {
         <span>built with react · vite · tailwind</span>
         <span className="ml-auto flex items-center gap-4">
           <a
+            href={profile.github}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center transition-colors hover:text-ink max-sm:min-h-11"
+          >
+            github ↗
+          </a>
+          <a
+            href={profile.discordUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center transition-colors hover:text-ink max-sm:min-h-11"
+          >
+            discord ↗
+          </a>
+          <a
             href="https://github.com/wiyw/wiyw.github.io"
             target="_blank"
             rel="noreferrer"
-            className="transition-colors hover:text-ink"
+            className="inline-flex items-center transition-colors hover:text-ink max-sm:min-h-11"
           >
             source ↗
           </a>

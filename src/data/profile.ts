@@ -21,7 +21,7 @@ export const neofetchSpecs: Spec[] = [
   { key: 'editor', value: 'nvim · zed' },
   { key: 'langs', value: 'python · rust · qml · nix' },
   { key: 'focus', value: 'iOS RE · patch diffing · CVEs' },
-  { key: 'now', value: 'horizon · jb-research · lfs-build' },
+  { key: 'now', value: 'jb-research · unoq-llm · lfs-build' },
   { key: 'rice', value: 'Tokyo Night, mostly' },
   { key: 'loc', value: 'California, US' },
 ]

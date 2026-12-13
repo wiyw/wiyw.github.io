@@ -81,11 +81,11 @@ export default function Contact() {
         <div className="border-t border-hairline pt-5 font-mono text-[12px] lg:border-t-0 lg:border-l lg:pt-0 lg:pl-10">
           <div className="grid grid-cols-[5rem_1fr] gap-y-2">
             <span className="text-mute">github</span>
-            <a href={profile.github} target="_blank" rel="noreferrer" className="text-body underline-offset-4 hover:text-ink hover:underline">
+            <a href={profile.github} target="_blank" rel="noreferrer" className="inline-flex items-center text-body underline-offset-4 hover:text-ink hover:underline max-sm:min-h-11">
               wiyw ↗
             </a>
             <span className="text-mute">discord</span>
-            <a href={profile.discordUrl} target="_blank" rel="noreferrer" className="text-body underline-offset-4 hover:text-ink hover:underline">
+            <a href={profile.discordUrl} target="_blank" rel="noreferrer" className="inline-flex items-center text-body underline-offset-4 hover:text-ink hover:underline max-sm:min-h-11">
               @{profile.discord} ↗
             </a>
             <span className="text-mute">featured</span>
@@ -93,7 +93,7 @@ export default function Contact() {
               href="https://github.com/wiyw/jb-research"
               target="_blank"
               rel="noreferrer"
-              className="text-body underline-offset-4 hover:text-ink hover:underline"
+              className="inline-flex items-center text-body underline-offset-4 hover:text-ink hover:underline max-sm:min-h-11"
             >
               jb-research ↗
             </a>

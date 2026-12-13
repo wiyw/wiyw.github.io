@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useState } from 'react'
 import Nav from './components/Nav'
 import Hero from './components/Hero'
 import Work from './components/Work'
@@ -7,9 +7,11 @@ import About from './components/About'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
 import CommandPalette from './components/CommandPalette'
-import PostReader from './components/PostReader'
+import Backdrop from './components/Backdrop'
 import { findPost } from './content/blog'
 import type { Post } from './types'
+
+const PostReader = lazy(() => import('./components/PostReader'))
 
 function postFromLocation(): Post | null {
   const match = window.location.hash.match(/^#\/writing\/(.+)$/)
@@ -48,8 +50,10 @@ export default function App() {
   }, [])
 
   return (
-    <div className="min-h-screen bg-canvas">
-      <a
+    <div className="relative min-h-screen bg-canvas">
+      <Backdrop />
+      <div className="relative z-10">
+        <a
         href="#content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:rounded-md focus:border focus:border-blue/40 focus:bg-surface focus:px-3 focus:py-2 focus:font-mono focus:text-[12px] focus:text-ink"
       >
@@ -64,8 +68,13 @@ export default function App() {
         <Contact />
       </main>
       <Footer />
+      </div>
       <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} onOpenPost={openPost} />
-      {post && <PostReader post={post} onClose={closePost} />}
+      {post && (
+        <Suspense fallback={null}>
+          <PostReader post={post} onClose={closePost} />
+        </Suspense>
+      )}
     </div>
   )
 }

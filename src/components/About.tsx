@@ -34,10 +34,19 @@ function describeEvent(event: GithubEvent): string {
 }
 
 function GithubCard() {
-  const { status, user, repos, events, error, refresh } = useGithub()
+  const { status, user, repos, events, fetchedAt, error, refresh } = useGithub()
   const meta = statusMeta[status]
   const totalStars = repos.reduce((sum, repo) => sum + repo.stargazers_count, 0)
-  const recent = repos.filter((repo) => !repo.fork).slice(0, 4)
+  const recent = repos.filter((repo) => !repo.fork).slice(0, 6)
+  const languageCounts = Object.entries(
+    repos.reduce<Record<string, number>>((acc, repo) => {
+      if (repo.language) acc[repo.language] = (acc[repo.language] ?? 0) + 1
+      return acc
+    }, {}),
+  )
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 5)
+  const maxLanguage = languageCounts[0]?.[1] ?? 1
   const stats: Array<[string, number | undefined]> = [
     ['followers', user?.followers],
     ['repos', user?.public_repos],
@@ -51,7 +60,7 @@ function GithubCard() {
           href={profile.github}
           target="_blank"
           rel="noreferrer"
-          className="text-mute transition-colors hover:text-ink"
+          className="inline-flex items-center text-mute transition-colors hover:text-ink max-sm:min-h-11"
         >
           github.com/wiyw ↗
         </a>
@@ -64,7 +73,7 @@ function GithubCard() {
           onClick={refresh}
           title="Refetch from the GitHub API"
           aria-label="Refresh GitHub data"
-          className="ml-auto text-mute transition-colors hover:text-ink"
+          className="ml-auto inline-flex items-center text-mute transition-colors hover:text-ink max-sm:min-h-11"
         >
           refresh
         </button>
@@ -116,7 +125,7 @@ function GithubCard() {
                     href={repo.html_url}
                     target="_blank"
                     rel="noreferrer"
-                    className="group flex items-baseline gap-2 text-[13px]"
+                    className="group flex items-baseline gap-2 text-[13px] max-sm:min-h-11 max-sm:items-center"
                   >
                     <span
                       className={`truncate transition-colors group-hover:text-ink ${
@@ -136,9 +145,27 @@ function GithubCard() {
           </div>
 
           <div className="border-t border-hairline p-4">
+            <div className="font-mono text-[11px] text-mute">language mix · repos</div>
+            <ul className="mt-2 space-y-1.5">
+              {languageCounts.map(([language, count], index) => (
+                <li key={language} className="flex items-center gap-3 font-mono text-[11px]">
+                  <span className="w-20 shrink-0 truncate text-mute">{language}</span>
+                  <span className="h-1 flex-1 overflow-hidden rounded-[2px] bg-surface-2">
+                    <span
+                      className={`block h-full ${index === 0 ? 'bg-blue' : 'bg-hairline-strong'}`}
+                      style={{ width: `${(count / maxLanguage) * 100}%` }}
+                    />
+                  </span>
+                  <span className="w-4 shrink-0 text-right text-mute tabular-nums">{count}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="border-t border-hairline p-4">
             <div className="font-mono text-[11px] text-mute">activity</div>
             <ul className="mt-2 space-y-1">
-              {events.slice(0, 3).map((event) => (
+              {events.slice(0, 5).map((event) => (
                 <li
                   key={event.id ?? `${event.type}-${event.created_at}`}
                   className="flex items-baseline gap-2 text-[12px]"
@@ -149,6 +176,11 @@ function GithubCard() {
                 </li>
               ))}
             </ul>
+            {fetchedAt && (
+              <p className="mt-3 font-mono text-[11px] text-mute">
+                fetched {timeAgo(new Date(fetchedAt).toISOString())}
+              </p>
+            )}
           </div>
         </>
       )}
@@ -172,8 +204,9 @@ export default function About() {
             decompilers until a CVE makes sense.
           </p>
           <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-body">
-            The rest goes into tooling and ricing: Horizon, a Minecraft reimplementation in Rust, a Linux From
-            Scratch cross-build for ARM, and a NixOS + Hyprland setup that changes more often than it should.
+            The rest is spread across Inversion Studios (real estate photography and 3D modeling), a Yocto layer
+            for the Arduino UNO Q, a Linux From Scratch cross-build for ARM, and a NixOS + Hyprland setup that
+            changes more often than it should.
           </p>
 
           <dl className="mt-8 grid grid-cols-[5.5rem_1fr] gap-x-4 gap-y-2 border-t border-hairline pt-6 font-mono text-[12px]">

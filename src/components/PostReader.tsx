@@ -1,10 +1,13 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { Post } from '../types'
 import { formatDate } from '../lib/format'
+import { useFocusTrap } from '../lib/focus'
 import MarkdownPost from './MarkdownPost'
 
 export default function PostReader({ post, onClose }: { post: Post; onClose: () => void }) {
   const [copied, setCopied] = useState(false)
+  const articleRef = useRef<HTMLElement>(null)
+  useFocusTrap(articleRef, true)
 
   async function copyLink() {
     try {
@@ -40,7 +43,11 @@ export default function PostReader({ post, onClose }: { post: Post; onClose: () 
       }}
     >
       <div className="mx-auto my-8 w-full max-w-3xl px-4 pb-16 md:my-16">
-        <article className="animate-rise rounded-xl border border-hairline-strong bg-surface shadow-[0_32px_120px_-20px_rgba(0,0,0,0.9)]">
+        <article
+          ref={articleRef}
+          tabIndex={-1}
+          className="animate-rise rounded-xl border border-hairline-strong bg-surface shadow-[0_32px_120px_-20px_rgba(0,0,0,0.9)] focus:outline-none"
+        >
           <header className="sticky top-0 z-10 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-t-xl border-b border-hairline bg-surface/95 px-5 py-3 font-mono text-[11px] text-mute backdrop-blur md:px-8">
             <span className="truncate">cat ~/writing/{post.slug}.md</span>
             <span className="ml-auto tabular-nums">{formatDate(post.date)}</span>

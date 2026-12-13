@@ -4,7 +4,7 @@ import type { Project } from '../types'
 function Meta({ project }: { project: Project }) {
   return (
     <div className="flex items-center gap-2 font-mono text-[11px] text-mute">
-      <span>{project.language}</span>
+      {project.language && <span>{project.language}</span>}
       <span aria-hidden="true" className="ml-auto transition-colors group-hover:text-ink">
         ↗
       </span>
@@ -81,19 +81,28 @@ export default function ProjectGrid() {
         ))}
       </div>
 
-      <div className="mt-6 flex flex-wrap items-baseline gap-x-4 gap-y-2 font-mono text-[11px]">
-        <span className="text-mute">also on github</span>
-        {otherRepos.map((repo) => (
-          <a
-            key={repo.name}
-            href={repo.href}
-            target="_blank"
-            rel="noreferrer"
-            className="text-mute transition-colors hover:text-ink"
-          >
-            {repo.name}
-          </a>
-        ))}
+      <div className="mt-6">
+        <div className="font-mono text-[11px] text-mute">also on github</div>
+        <ul className="mt-2 grid gap-x-8 gap-y-1 sm:grid-cols-2">
+          {otherRepos.map((repo) => (
+            <li key={repo.name}>
+              <a
+                href={repo.href}
+                target="_blank"
+                rel="noreferrer"
+                className="group flex items-baseline gap-2 font-mono text-[11px] text-mute transition-colors hover:text-ink"
+              >
+                <span className="truncate">{repo.name}</span>
+                <span
+                  aria-hidden="true"
+                  className="ml-auto text-hairline-strong transition-colors group-hover:text-ink"
+                >
+                  ↗
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
     </div>
   )
