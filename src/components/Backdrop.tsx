@@ -291,7 +291,9 @@ export default function Backdrop({ theme }: { theme: 'dark' | 'light' }) {
     }
 
     const onScroll = () => {
-      scrollTarget = window.scrollY
+      const next = window.scrollY
+      if (Math.abs(next - scrollCurrent) > window.innerHeight * 1.5) scrollCurrent = next
+      scrollTarget = next
       maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight)
     }
 
@@ -456,6 +458,8 @@ export default function Backdrop({ theme }: { theme: 'dark' | 'light' }) {
     const start = () => {
       cancelAnimationFrame(raf)
       last = 0
+      scrollTarget = window.scrollY
+      scrollCurrent = window.scrollY
       if (reduce.matches) draw(0)
       else raf = requestAnimationFrame(loop)
     }

@@ -77,8 +77,8 @@ export default function Nav({
               key={link.href}
               href={link.href}
               aria-current={active === link.href ? 'true' : undefined}
-              className={`rounded-md px-3 py-1.5 text-[15px] transition-colors hover:bg-surface-2 hover:text-ink ${
-                active === link.href ? 'bg-surface-2 text-ink' : 'text-mute'
+              className={`px-3 py-1.5 text-[15px] transition-colors hover:text-ink ${
+                active === link.href ? 'text-ink' : 'text-mute'
               }`}
             >
               {link.label}
@@ -90,7 +90,7 @@ export default function Nav({
           type="button"
           onClick={onCycleTheme}
           aria-label={`Theme: ${themeChoice}. Click to change.`}
-          className="ml-auto flex items-center rounded-lg border border-hairline bg-surface px-2.5 py-1.5 font-mono text-[13px] text-mute transition-colors hover:border-hairline-strong hover:text-ink max-md:min-h-11 md:ml-0"
+          className="ml-auto flex items-center px-3 py-1.5 font-mono text-[15px] text-mute transition-colors hover:text-ink max-md:min-h-11 md:ml-0"
         >
           {themeChoice}
         </button>
@@ -98,15 +98,13 @@ export default function Nav({
         <button
           type="button"
           onClick={onOpenPalette}
-          className="flex items-center gap-2 rounded-lg border border-hairline bg-surface px-2.5 py-1.5 text-[14px] text-mute transition-colors hover:border-hairline-strong hover:text-ink max-md:min-h-11"
+          className="flex items-center gap-2 px-3 py-1.5 text-[15px] text-mute transition-colors hover:text-ink max-md:min-h-11"
           aria-haspopup="dialog"
           aria-expanded={paletteOpen}
           aria-keyshortcuts="Meta+K Control+K /"
         >
           <span>search</span>
-          <kbd className="hidden rounded border border-hairline px-1.5 py-0.5 font-mono text-[13px] text-mute sm:inline">
-            ⌘K
-          </kbd>
+          <kbd className="hidden font-mono text-[13px] text-hairline-strong sm:inline">⌘K</kbd>
           <span className="sr-only"> - open command palette</span>
         </button>
 
@@ -115,7 +113,7 @@ export default function Nav({
           onClick={() => setMenuOpen(true)}
           aria-expanded={menuOpen}
           aria-controls="mobile-menu"
-          className="flex min-h-11 items-center rounded-lg border border-hairline bg-surface px-2.5 py-1.5 text-[14px] text-mute transition-colors hover:border-hairline-strong hover:text-ink md:hidden"
+          className="flex min-h-11 items-center px-3 py-1.5 text-[15px] text-mute transition-colors hover:text-ink md:hidden"
         >
           menu
         </button>
@@ -137,7 +135,7 @@ export default function Nav({
             <button
               type="button"
               onClick={() => setMenuOpen(false)}
-              className="ml-auto rounded-lg border border-hairline px-3 py-1.5 font-mono text-[13px] text-mute transition-colors hover:border-hairline-strong hover:text-ink"
+              className="ml-auto px-3 py-1.5 font-mono text-[13px] text-mute transition-colors hover:text-ink"
             >
               close
             </button>
