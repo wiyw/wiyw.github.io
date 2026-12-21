@@ -7,6 +7,19 @@
     <meta name="theme-color" content="#07070d" />
     <title>404 · wiyw</title>
     <style>
+      @font-face {
+        font-family: 'Silkscreen';
+        src: url('/fonts/silkscreen-400.woff2') format('woff2');
+        font-display: swap;
+      }
+      @font-face {
+        font-family: 'VT323';
+        src: url('/fonts/vt323-400.woff2') format('woff2');
+        font-display: swap;
+      }
+      * {
+        box-sizing: border-box;
+      }
       body {
         margin: 0;
         min-height: 100vh;
@@ -14,31 +27,82 @@
         place-items: center;
         background-color: #07070d;
         background-image:
-          radial-gradient(#2a3150 1px, transparent 1px),
-          radial-gradient(#1a2450 1px, transparent 1px);
-        background-size: 90px 90px, 140px 140px;
-        background-position: 0 0, 40px 60px;
+          radial-gradient(#22243a 1px, transparent 1px),
+          radial-gradient(#141a30 1px, transparent 1px);
+        background-size: 72px 72px, 116px 116px;
+        background-position: 0 0, 36px 48px;
         color: #a9b1d6;
-        font-family: 'SFMono-Regular', Menlo, monospace;
-        font-size: 14px;
+        font-family: 'VT323', monospace;
       }
       main {
+        padding: 32px;
         text-align: center;
-        padding: 24px;
+      }
+      .star {
+        display: inline-block;
+        width: 6px;
+        height: 6px;
+        margin-bottom: 28px;
+        background: #7aa2f7;
+        box-shadow:
+          0 -6px 0 0 #7aa2f7,
+          0 6px 0 0 #7aa2f7,
+          -6px 0 0 0 #7aa2f7,
+          6px 0 0 0 #7aa2f7;
+      }
+      .code {
+        margin: 0;
+        font-family: 'Silkscreen', monospace;
+        font-size: 96px;
+        line-height: 1;
+        color: #c0caf5;
+      }
+      .msg {
+        margin: 20px 0 0;
+        font-size: 24px;
+        color: #8b93b3;
+      }
+      .prompt {
+        margin: 36px auto 0;
+        font-size: 22px;
+        color: #8b93b3;
+      }
+      .dollar {
+        color: #9ece6a;
       }
       a {
         color: #7aa2f7;
         text-decoration: none;
       }
       a:hover {
+        color: #c0caf5;
         text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+      .cursor {
+        display: inline-block;
+        width: 10px;
+        height: 18px;
+        margin-left: 6px;
+        background: #7aa2f7;
+        vertical-align: -3px;
+      }
+      @media (max-width: 480px) {
+        .code {
+          font-size: 64px;
+        }
+        .msg {
+          font-size: 20px;
+        }
       }
     </style>
   </head>
   <body>
     <main>
-      <p>404 · no such file or directory</p>
-      <p><a href="/">cd ~</a></p>
+      <span class="star" aria-hidden="true"></span>
+      <p class="code">404</p>
+      <p class="msg">no such file or directory</p>
+      <p class="prompt"><span class="dollar">$</span> <a href="/">cd ~</a><span class="cursor" aria-hidden="true"></span></p>
     </main>
   </body>
 </html>

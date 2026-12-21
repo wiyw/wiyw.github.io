@@ -84,8 +84,18 @@ export default function App() {
       </div>
       <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} onOpenPost={openPost} />
       {post && (
-        <Suspense fallback={null}>
-          <PostReader post={post} onClose={closePost} />
+        <Suspense
+          fallback={
+            <div className="fixed inset-0 z-50 grid place-items-center bg-canvas/85 backdrop-blur-sm">
+              <div role="status" className="flex items-baseline gap-2 font-mono text-[15px] text-mute">
+                <span className="text-green">$</span>
+                <span>loading post</span>
+                <span aria-hidden="true" className="inline-block h-4 w-[8px] bg-blue" />
+              </div>
+            </div>
+          }
+        >
+          <PostReader post={post} onClose={closePost} onNavigate={openPost} />
         </Suspense>
       )}
     </div>

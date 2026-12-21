@@ -8,7 +8,10 @@ function parseMeta(lines: string[]): PostMeta {
     const colon = line.indexOf(':')
     if (colon === -1) continue
     const key = line.slice(0, colon).trim()
-    const value = line.slice(colon + 1).trim()
+    let value = line.slice(colon + 1).trim()
+    if ((value.startsWith("'") && value.endsWith("'")) || (value.startsWith('"') && value.endsWith('"'))) {
+      value = value.slice(1, -1)
+    }
     switch (key) {
       case 'title':
         meta.title = value

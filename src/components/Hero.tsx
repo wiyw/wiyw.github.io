@@ -1,4 +1,4 @@
-import { profile } from '../data/profile'
+import { neofetchSpecs, profile } from '../data/profile'
 import BlackHole from './BlackHole'
 
 export default function Hero() {
@@ -31,6 +31,15 @@ export default function Hero() {
             <span>27.0.1 (24A446)</span>
             <span className="text-hairline-strong">→</span>
             <span>27.2 (24B119)</span>
+          </div>
+
+          <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[14px] text-mute">
+            <span className="h-1.5 w-1.5 bg-green" />
+            <span>now</span>
+            <span className="text-hairline-strong">·</span>
+            <span className="text-body">
+              {neofetchSpecs.find((spec) => spec.key === 'now')?.value}
+            </span>
           </div>
 
           <div className="mt-9 flex flex-wrap items-center gap-3">

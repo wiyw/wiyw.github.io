@@ -22,7 +22,13 @@ function buildFeed(): string {
     .map((file) => {
       const raw = readFileSync(join(dir, file), 'utf8')
       const meta = raw.match(/^---\r?\n([\s\S]*?)\r?\n---/)?.[1] ?? ''
-      const field = (key: string) => meta.match(new RegExp(`^${key}:\\s*(.*)$`, 'm'))?.[1]?.trim() ?? ''
+      const field = (key: string) => {
+        let value = meta.match(new RegExp(`^${key}:\\s*(.*)$`, 'm'))?.[1]?.trim() ?? ''
+        if ((value.startsWith("'") && value.endsWith("'")) || (value.startsWith('"') && value.endsWith('"'))) {
+          value = value.slice(1, -1)
+        }
+        return value
+      }
       return {
         slug: file.replace(/\.md$/, ''),
         title: field('title'),
