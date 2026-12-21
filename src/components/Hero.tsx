@@ -67,7 +67,9 @@ export default function Hero() {
             <span className="ml-2 font-mono text-[13px] text-mute">greyson@mac: ~/space</span>
             <span className="ml-auto font-mono text-[13px] text-mute">zsh</span>
           </div>
-          <BlackHole />
+          <div className="crt relative">
+            <BlackHole />
+          </div>
           <div className="flex items-center justify-between border-t border-hairline px-4 py-2.5 font-mono text-[13px]">
             <span className="text-mute">
               <span className="text-green">$</span> ./blackhole --pixel

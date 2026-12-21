@@ -89,6 +89,13 @@ export default function CommandPalette({
         hint: 'repo',
         run: () => openUrl('https://github.com/wiyw/jb-research-analysis'),
       },
+      {
+        id: 'link-rss',
+        group: 'elsewhere',
+        label: 'Writing · RSS feed',
+        hint: 'rss',
+        run: () => openUrl('/rss.xml'),
+      },
     ]
     return [...navigate, ...projectCommands, ...writing, ...elsewhere]
   }, [onOpenPost])
@@ -177,39 +184,51 @@ export default function CommandPalette({
             placeholder="Jump to a project, post, or section"
             className="h-12 min-w-0 flex-1 bg-transparent text-[16px] text-ink placeholder:text-mute focus:outline-none"
             aria-label="Search commands"
+            role="combobox"
+            aria-expanded="true"
+            aria-controls="command-list"
+            aria-autocomplete="list"
+            aria-activedescendant={filtered[active]?.id}
           />
           <kbd className="rounded border border-hairline px-1.5 py-0.5 font-mono text-[13px] text-mute">esc</kbd>
         </div>
 
         <div ref={listRef} className="max-h-[52vh] overflow-y-auto p-2">
-          {grouped.map(({ group, items }) => (
-            <div key={group} className="mb-1">
-              <div className="px-2.5 py-1.5 font-mono text-[13px] text-mute">{groupLabels[group]}</div>
-              {items.map((command) => {
-                const index = filtered.indexOf(command)
-                const isActive = index === active
-                return (
-                  <button
-                    key={command.id}
-                    type="button"
-                    data-active={isActive}
-                    onMouseEnter={() => setActive(index)}
-                    onClick={() => run(command)}
-                    className={`flex w-full items-center gap-3 rounded-md px-2.5 py-2 text-left text-[15px] transition-colors max-sm:min-h-11 ${
-                      isActive
-                        ? 'bg-surface-3 text-ink shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]'
-                        : 'text-body'
-                    }`}
-                  >
-                    <span className="min-w-0 flex-1 truncate">{command.label}</span>
-                    {command.hint && (
-                      <span className="shrink-0 font-mono text-[13px] text-mute">{command.hint}</span>
-                    )}
-                  </button>
-                )
-              })}
-            </div>
-          ))}
+          <div id="command-list" role="listbox" aria-label="Commands">
+            {grouped.map(({ group, items }) => (
+              <div key={group} role="group" aria-label={groupLabels[group]} className="mb-1">
+                <div aria-hidden="true" className="px-2.5 py-1.5 font-mono text-[13px] text-mute">
+                  {groupLabels[group]}
+                </div>
+                {items.map((command) => {
+                  const index = filtered.indexOf(command)
+                  const isActive = index === active
+                  return (
+                    <button
+                      key={command.id}
+                      id={command.id}
+                      type="button"
+                      role="option"
+                      aria-selected={isActive}
+                      data-active={isActive}
+                      onMouseEnter={() => setActive(index)}
+                      onClick={() => run(command)}
+                      className={`flex w-full items-center gap-3 rounded-md px-2.5 py-2 text-left text-[15px] transition-colors max-sm:min-h-11 ${
+                        isActive
+                          ? 'bg-surface-3 text-ink shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]'
+                          : 'text-body'
+                      }`}
+                    >
+                      <span className="min-w-0 flex-1 truncate">{command.label}</span>
+                      {command.hint && (
+                        <span className="shrink-0 font-mono text-[13px] text-mute">{command.hint}</span>
+                      )}
+                    </button>
+                  )
+                })}
+              </div>
+            ))}
+          </div>
 
           {filtered.length === 0 && (
             <div className="px-3 py-10 text-center font-mono text-[14px] text-mute">

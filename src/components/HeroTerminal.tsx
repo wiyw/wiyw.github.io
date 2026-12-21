@@ -17,7 +17,11 @@ const responses: Record<string, string[]> = {
     'cat <f>    about · contact · cve · rice',
     'neofetch   machine and rice',
     'projects   project index',
+    'open <p>   open a project repo',
+    'echo <t>   say it back',
+    'date       the time here',
     'writing    posts',
+    'sudo       no',
     'clear      wipe the screen',
   ],
   ls: ['about.txt  contact.txt  cve.txt  rice.txt'],
@@ -29,7 +33,7 @@ const responses: Record<string, string[]> = {
 
 function respond(name: string, arg: string): string[] {
   if (name === 'cat') {
-    switch (arg) {
+    switch (arg.toLowerCase()) {
       case 'about.txt':
         return [`${profile.name} (${profile.handle}) · reverse engineer`, 'iOS firmware · patch diffing · CVEs', spec('loc')]
       case 'contact.txt':
@@ -42,6 +46,17 @@ function respond(name: string, arg: string): string[] {
         return [`cat: ${arg || '?'}: no such file`]
     }
   }
+  if (name === 'echo') return [arg]
+  if (name === 'date') return [new Date().toString()]
+  if (name === 'open') {
+    const project = projects.find(
+      (entry) => entry.id.toLowerCase() === arg.toLowerCase() || entry.name.toLowerCase() === arg.toLowerCase(),
+    )
+    if (!project) return [`open: ${arg || '?'}: no such project`]
+    window.open(project.href, '_blank', 'noopener,noreferrer')
+    return [`opening ${project.name} ↗`]
+  }
+  if (name === 'sudo') return ['wiyw is not in the sudoers file. This incident will be reported.']
   if (name in responses) return responses[name]
   if (!name) return []
   return [`command not found: ${name} · try help`]
@@ -77,7 +92,7 @@ export default function HeroTerminal() {
     if (!raw) return
     const [name, ...rest] = raw.split(/\s+/)
     const command = name.toLowerCase()
-    const arg = rest.join(' ').toLowerCase()
+    const arg = rest.join(' ')
 
     if (command === 'clear') {
       setLines([])
@@ -129,6 +144,9 @@ export default function HeroTerminal() {
 
       <div
         ref={outputRef}
+        role="log"
+        aria-live="polite"
+        aria-label="Terminal output"
         className="max-h-[300px] space-y-1 overflow-y-auto p-4 font-mono text-[14px] leading-relaxed md:p-5"
       >
         {lines.map((line) =>

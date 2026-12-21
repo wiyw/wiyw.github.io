@@ -3,7 +3,6 @@ title: Tokyo Night, everywhere
 date: 2026-11-30
 tags: linux, ricing, nixos
 summary: One palette across Hyprland, Waybar, kitty, and the prompt without fighting five configs.
-draft: true
 ---
 
 # Tokyo Night, everywhere

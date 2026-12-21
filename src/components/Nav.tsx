@@ -10,7 +10,7 @@ const links = [
   { href: '#contact', label: 'contact' },
 ]
 
-export default function Nav({ onOpenPalette }: { onOpenPalette: () => void }) {
+export default function Nav({ onOpenPalette, paletteOpen }: { onOpenPalette: () => void; paletteOpen: boolean }) {
   const [scrolled, setScrolled] = useState(false)
   const [active, setActive] = useState('')
   const [menuOpen, setMenuOpen] = useState(false)
@@ -47,7 +47,8 @@ export default function Nav({ onOpenPalette }: { onOpenPalette: () => void }) {
   }, [menuOpen])
 
   return (
-    <header
+    <>
+      <header
       className={`fixed inset-x-0 top-0 z-40 border-b transition-colors ${
         scrolled ? 'border-hairline bg-canvas/85 backdrop-blur-md' : 'border-transparent bg-transparent'
       }`}
@@ -80,6 +81,9 @@ export default function Nav({ onOpenPalette }: { onOpenPalette: () => void }) {
           onClick={onOpenPalette}
           className="ml-auto flex items-center gap-2 rounded-lg border border-hairline bg-surface px-2.5 py-1.5 text-[14px] text-mute transition-colors hover:border-hairline-strong hover:text-ink max-md:min-h-11 md:ml-0"
           aria-label="Open command palette"
+          aria-haspopup="dialog"
+          aria-expanded={paletteOpen}
+          aria-keyshortcuts="Meta+K Control+K /"
         >
           <span>search</span>
           <kbd className="hidden rounded border border-hairline px-1.5 py-0.5 font-mono text-[13px] text-mute sm:inline">
@@ -97,6 +101,7 @@ export default function Nav({ onOpenPalette }: { onOpenPalette: () => void }) {
           menu
         </button>
       </div>
+      </header>
 
       {menuOpen && (
         <div
@@ -153,6 +158,6 @@ export default function Nav({ onOpenPalette }: { onOpenPalette: () => void }) {
           </div>
         </div>
       )}
-    </header>
+    </>
   )
 }

@@ -8,6 +8,9 @@ export default function Footer() {
         <span className="text-hairline-strong">/</span>
         <span>built with react · vite · tailwind</span>
         <span className="ml-auto flex items-center gap-4">
+          <a href="#top" className="transition-colors hover:text-ink">
+            top ↑
+          </a>
           <a
             href={profile.github}
             target="_blank"

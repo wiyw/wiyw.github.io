@@ -45,9 +45,16 @@ export default function App() {
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
+      const target = event.target as HTMLElement | null
+      const typing =
+        target instanceof HTMLElement &&
+        (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable)
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
         event.preventDefault()
         setPaletteOpen((open) => !open)
+      } else if (event.key === '/' && !typing) {
+        event.preventDefault()
+        setPaletteOpen(true)
       }
     }
     window.addEventListener('keydown', onKey)
@@ -64,7 +71,7 @@ export default function App() {
       >
         skip to content
       </a>
-      <Nav onOpenPalette={() => setPaletteOpen(true)} />
+      <Nav onOpenPalette={() => setPaletteOpen(true)} paletteOpen={paletteOpen} />
       <main id="content">
         <Hero />
         <Work />

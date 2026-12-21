@@ -200,9 +200,9 @@ export default function About() {
       <div className="grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14">
         <div>
           <p className="max-w-xl text-[17px] leading-relaxed text-body">
-            I'm Greyson, <span className="font-mono text-ink">wiyw</span> online. Most of my time goes into iOS
-            firmware work: pulling IPSWs apart, diffing two releases, and chasing the interesting dylibs through
-            decompilers until a CVE makes sense.
+            I'm Greyson, <span className="font-mono text-ink">wiyw</span> online. I'm in high school, and most of my
+            time goes into iOS firmware work: pulling IPSWs apart, diffing two releases, and chasing the
+            interesting dylibs through decompilers until a CVE makes sense.
           </p>
           <p className="mt-4 max-w-xl text-[17px] leading-relaxed text-body">
             The rest is spread across Inversion Studios (real estate photography and 3D modeling), geohunt, OSINT

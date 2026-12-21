@@ -1,7 +1,3 @@
-import '@fontsource/pixelify-sans/latin-400.css'
-import '@fontsource/pixelify-sans/latin-500.css'
-import '@fontsource/silkscreen/latin-400.css'
-import '@fontsource/vt323/latin-400.css'
 import './index.css'
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
