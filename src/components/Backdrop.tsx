@@ -37,6 +37,17 @@ interface Cross {
   color: string
 }
 
+interface SkyNode {
+  x: number
+  y: number
+  vx: number
+  vy: number
+  size: number
+  phase: number
+  speed: number
+  color: string
+}
+
 interface Palette {
   star: string[]
   dot: string[]
@@ -70,8 +81,8 @@ const PALETTES: Record<'dark' | 'light', Palette> = {
   light: {
     star: ['#7f87a8', '#7aa2f7', '#a88bd6', '#c08a4a', '#7f9c5a', '#9aa3b8'],
     dot: ['#6b82c4', '#8a74c0', '#c07aa8', '#c0a06b', '#7f9cc9', '#a88bc9'],
-    cool: ['#f4f1e8', '#e9edf6', '#dbe4f4', '#c7d5ee', '#aec2e6', '#8ea6d8', '#6f8ac6', '#8a74c0', '#c07aa8'].map(rgb),
-    warm: ['#f4f1e8', '#f4e9df', '#eed8c9', '#e5c2ab', '#dbaa8c', '#cf926e', '#c07b53', '#a86440', '#8f4e33'].map(rgb),
+    cool: ['#f4f1e8', '#e7e9f1', '#d3daeb', '#bbc8e1', '#a1b2d2', '#8799bf', '#6f80a8', '#7d6496', '#a26085'].map(rgb),
+    warm: ['#f4f1e8', '#f5e7e2', '#eed3ce', '#e2b9b8', '#d3a1a7', '#c08994', '#aa717f', '#925a6b', '#7a4556'].map(rgb),
     meteorHead: '#3f4258',
     meteorTail: '#6f8ac6',
   },
@@ -143,6 +154,8 @@ export default function Backdrop({ theme }: { theme: 'dark' | 'light' }) {
     let height = 0
     let stars: Star[] = []
     let crosses: Cross[] = []
+    let nodes: SkyNode[] = []
+    let pairs: Array<[number, number]> = []
     let meteors: Meteor[] = []
     let nextMeteor = 3000
     let last = 0
@@ -151,7 +164,7 @@ export default function Backdrop({ theme }: { theme: 'dark' | 'light' }) {
     let scrollCurrent = window.scrollY
     let maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight)
     let nebulaStep = -1
-    const dots = buildDots(window.innerWidth < 640 ? 1200 : 2000, palette.dot)
+    const dots = theme === 'dark' ? buildDots(window.innerWidth < 640 ? 1200 : 2000, palette.dot) : []
 
     const nebula = document.createElement('canvas')
     const nebulaContext = nebula.getContext('2d')
@@ -218,6 +231,34 @@ export default function Backdrop({ theme }: { theme: 'dark' | 'light' }) {
       alpha,
     })
 
+    const buildSky = () => {
+      nodes = Array.from({ length: 44 }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        vx: (Math.random() - 0.5) * 10,
+        vy: (Math.random() - 0.5) * 10,
+        size: Math.random() < 0.25 ? 3 : Math.random() < 0.5 ? 2 : 1,
+        phase: Math.random() * Math.PI * 2,
+        speed: 0.4 + Math.random() * 0.8,
+        color: Math.random() < 0.25 ? '#3458b8' : '#1b1c28',
+      }))
+      pairs = []
+      const seen = new Set<string>()
+      nodes.forEach((node, index) => {
+        nodes
+          .map((other, otherIndex) => ({ otherIndex, d: Math.hypot(other.x - node.x, other.y - node.y) }))
+          .filter((entry) => entry.otherIndex !== index)
+          .sort((a, b) => a.d - b.d)
+          .slice(0, Math.random() < 0.4 ? 2 : 1)
+          .forEach((entry) => {
+            const key = [index, entry.otherIndex].sort((a, b) => a - b).join('-')
+            if (seen.has(key)) return
+            seen.add(key)
+            pairs.push([index, entry.otherIndex])
+          })
+      })
+    }
+
     const build = () => {
       const area = width * height
       stars = [
@@ -233,6 +274,7 @@ export default function Backdrop({ theme }: { theme: 'dark' | 'light' }) {
         speed: 0.4 + Math.random() * 0.6,
         color: palette.star[Math.floor(Math.random() * palette.star.length)],
       }))
+      buildSky()
     }
 
     const resize = () => {
@@ -253,6 +295,56 @@ export default function Backdrop({ theme }: { theme: 'dark' | 'light' }) {
       maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight)
     }
 
+    const drawSky = (time: number, shift: number, dt: number) => {
+      const margin = 24
+      for (const node of nodes) {
+        if (!reduce.matches) {
+          node.x += (node.vx * dt) / 1000
+          node.y += (node.vy * dt) / 1000
+          if (node.x < -margin) node.x = width + margin
+          if (node.x > width + margin) node.x = -margin
+          if (node.y < -margin) node.y = height + margin
+          if (node.y > height + margin) node.y = -margin
+        }
+      }
+
+      for (const [a, b] of pairs) {
+        const from = nodes[a]
+        const to = nodes[b]
+        const ax = from.x
+        const ay = wrap(from.y - shift * 0.05, height)
+        const bx = to.x
+        const by = wrap(to.y - shift * 0.05, height)
+        const dx = bx - ax
+        const dy = by - ay
+        const distance = Math.hypot(dx, dy)
+        if (distance > 190) continue
+        const alpha = (1 - distance / 190) * 0.5
+        context.fillStyle = `rgba(75, 85, 107, ${alpha})`
+        const steps = Math.ceil(distance)
+        for (let i = 0; i <= steps; i += 1) {
+          const t = i / steps
+          context.fillRect(Math.round(ax + dx * t), Math.round(ay + dy * t), 1, 1)
+        }
+      }
+
+      for (const node of nodes) {
+        const y = wrap(node.y - shift * 0.05, height)
+        const twinkle = 0.5 + 0.5 * Math.sin(time * 0.001 * node.speed + node.phase)
+        context.globalAlpha = 0.55 + twinkle * 0.45
+        context.fillStyle = node.color
+        context.fillRect(Math.round(node.x), Math.round(y), node.size, node.size)
+        if (node.size === 3) {
+          context.globalAlpha *= 0.6
+          context.fillRect(Math.round(node.x) - 2, Math.round(y) + 1, 1, 1)
+          context.fillRect(Math.round(node.x) + 3, Math.round(y) + 1, 1, 1)
+          context.fillRect(Math.round(node.x) + 1, Math.round(y) - 2, 1, 1)
+          context.fillRect(Math.round(node.x) + 1, Math.round(y) + 3, 1, 1)
+        }
+      }
+      context.globalAlpha = 1
+    }
+
     const draw = (time: number) => {
       const dt = last ? Math.min(50, time - last) : 16
       last = time
@@ -263,28 +355,32 @@ export default function Backdrop({ theme }: { theme: 'dark' | 'light' }) {
       const shift = reduce.matches ? 0 : scrollCurrent
       const progress = reduce.matches ? 0 : Math.min(1, Math.max(0, shift / maxScroll))
 
-      const step = Math.round(progress * 100)
-      if (step !== nebulaStep) {
-        renderNebula(progress)
-        nebulaStep = step
-      }
-      context.imageSmoothingEnabled = false
-      context.drawImage(nebula, 0, 0, width, height)
+      if (theme === 'light') {
+        drawSky(time, shift, dt)
+      } else {
+        const step = Math.round(progress * 100)
+        if (step !== nebulaStep) {
+          renderNebula(progress)
+          nebulaStep = step
+        }
+        context.imageSmoothingEnabled = false
+        context.drawImage(nebula, 0, 0, width, height)
 
-      const zoom = 1 + progress * 0.9
-      const cosT = Math.cos(-0.38)
-      const sinT = Math.sin(-0.38)
-      const unitCss = Math.min(width, height) / 2
-      const gx = width / 2
-      const gy = height / 2
+        const zoom = 1 + progress * 0.9
+        const cosT = Math.cos(-0.38)
+        const sinT = Math.sin(-0.38)
+        const unitCss = Math.min(width, height) / 2
+        const gx = width / 2
+        const gy = height / 2
 
-      for (const dot of dots) {
-        const x = gx + (dot.x * cosT - dot.y * sinT) * unitCss * zoom
-        const y = gy + (dot.x * sinT + dot.y * cosT) * unitCss * zoom
-        if (x < -4 || y < -4 || x > width + 4 || y > height + 4) continue
-        context.globalAlpha = dot.alpha
-        context.fillStyle = dot.color
-        context.fillRect(Math.round(x), Math.round(y), dot.size, dot.size)
+        for (const dot of dots) {
+          const x = gx + (dot.x * cosT - dot.y * sinT) * unitCss * zoom
+          const y = gy + (dot.x * sinT + dot.y * cosT) * unitCss * zoom
+          if (x < -4 || y < -4 || x > width + 4 || y > height + 4) continue
+          context.globalAlpha = dot.alpha
+          context.fillStyle = dot.color
+          context.fillRect(Math.round(x), Math.round(y), dot.size, dot.size)
+        }
       }
 
       for (const star of stars) {

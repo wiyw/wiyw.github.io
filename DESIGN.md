@@ -74,7 +74,7 @@ Scale after the pixel pass: 12-13 micro, 14 mono, 15 small, 16 prose, 17 body, 2
 
 ## 7. Motion
 
-One curve: `cubic-bezier(0.22, 1, 0.36, 1)`, 150ms default. The background is a tilted Milky Way band with a warm bulge and dust rifts that zooms in as you scroll, under three parallax star layers, cross stars and occasional shooting stars; the hero accretion disk rotates slowly. Both canvases pause when the tab is hidden and render one static frame under `prefers-reduced-motion`. Hover is a color or surface step (cards lift 2px); the primary button presses into its shadow; the palette and reader fade and rise 6px. No parallax on content, no tilt, no blinking cursors.
+One curve: `cubic-bezier(0.22, 1, 0.36, 1)`, 150ms default. The background is a tilted Milky Way band with a warm bulge and dust rifts that zooms in as you scroll, under three parallax star layers, cross stars and occasional shooting stars; the hero accretion disk rotates slowly. In light mode the band is a paper-toned wash with ink constellation lines instead of a dark band, so body text keeps its contrast. Both canvases pause when the tab is hidden and render one static frame under `prefers-reduced-motion`. Hover is a color or surface step (cards lift 2px); the primary button presses into its shadow; the palette and reader fade and rise 6px. No parallax on content, no tilt, no blinking cursors.
 
 ## 8. Responsive
 
