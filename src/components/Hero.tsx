@@ -68,7 +68,7 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className="overflow-hidden rounded-xl border border-hairline bg-surface">
+        <div className="screen-dark overflow-hidden rounded-xl border border-hairline bg-surface">
           <div className="flex items-center gap-2 border-b border-hairline px-4 py-2.5">
             <span className="h-2 w-2 bg-red/70" />
             <span className="h-2 w-2 bg-yellow/70" />

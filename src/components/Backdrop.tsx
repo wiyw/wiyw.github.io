@@ -37,11 +37,14 @@ interface Cross {
   color: string
 }
 
-const STAR_COLORS = ['#c0caf5', '#c0caf5', '#7aa2f7', '#7aa2f7', '#9ece6a', '#e0af68', '#828bb0']
-const DOT_COLORS = ['#c0caf5', '#9ab8ff', '#c9a6ff', '#ff9ad5', '#ffe0a3', '#7dcfff']
-
-const COOL = ['#0b0b14', '#101731', '#1a2450', '#2b3a74', '#44589e', '#6b82c4', '#9ab8ff', '#c9a6ff', '#ff9ad5']
-const WARM = ['#0b0b14', '#1a1020', '#331a2e', '#5c2a3c', '#8f4442', '#c96a4c', '#f0a05c', '#ffd08a', '#fff1d6']
+interface Palette {
+  star: string[]
+  dot: string[]
+  cool: [number, number, number][]
+  warm: [number, number, number][]
+  meteorHead: string
+  meteorTail: string
+}
 
 const BAYER = [
   [0, 8, 2, 10],
@@ -50,15 +53,29 @@ const BAYER = [
   [15, 7, 13, 5],
 ]
 
-const TILT = -0.38
-
 const rgb = (hex: string): [number, number, number] => {
   const n = parseInt(hex.slice(1), 16)
   return [(n >> 16) & 255, (n >> 8) & 255, n & 255]
 }
 
-const COOL_RGB = COOL.map(rgb)
-const WARM_RGB = WARM.map(rgb)
+const PALETTES: Record<'dark' | 'light', Palette> = {
+  dark: {
+    star: ['#c0caf5', '#c0caf5', '#7aa2f7', '#7aa2f7', '#9ece6a', '#e0af68', '#828bb0'],
+    dot: ['#c0caf5', '#9ab8ff', '#c9a6ff', '#ff9ad5', '#ffe0a3', '#7dcfff'],
+    cool: ['#0b0b14', '#101731', '#1a2450', '#2b3a74', '#44589e', '#6b82c4', '#9ab8ff', '#c9a6ff', '#ff9ad5'].map(rgb),
+    warm: ['#0b0b14', '#1a1020', '#331a2e', '#5c2a3c', '#8f4442', '#c96a4c', '#f0a05c', '#ffd08a', '#fff1d6'].map(rgb),
+    meteorHead: '#e6e9f5',
+    meteorTail: '#7aa2f7',
+  },
+  light: {
+    star: ['#7f87a8', '#7aa2f7', '#a88bd6', '#c08a4a', '#7f9c5a', '#9aa3b8'],
+    dot: ['#6b82c4', '#8a74c0', '#c07aa8', '#c0a06b', '#7f9cc9', '#a88bc9'],
+    cool: ['#f4f1e8', '#e9edf6', '#dbe4f4', '#c7d5ee', '#aec2e6', '#8ea6d8', '#6f8ac6', '#8a74c0', '#c07aa8'].map(rgb),
+    warm: ['#f4f1e8', '#f4e9df', '#eed8c9', '#e5c2ab', '#dbaa8c', '#cf926e', '#c07b53', '#a86440', '#8f4e33'].map(rgb),
+    meteorHead: '#3f4258',
+    meteorTail: '#6f8ac6',
+  },
+}
 
 const packRgb = (r: number, g: number, b: number) => ((255 << 24) | (b << 16) | (g << 8) | r) >>> 0
 
@@ -89,7 +106,7 @@ const wrap = (value: number, max: number) => ((value % max) + max) % max
 
 const bayerAt = (x: number, y: number) => (BAYER[y & 3][x & 3] + 0.5) / 16 - 0.5
 
-function buildDots(count: number): GalaxyDot[] {
+function buildDots(count: number, colors: string[]): GalaxyDot[] {
   const points: GalaxyDot[] = []
   const push = (x: number, y: number, color: string, size: number, alpha: number) => {
     points.push({ x, y, color, size, alpha })
@@ -98,19 +115,19 @@ function buildDots(count: number): GalaxyDot[] {
   for (let i = 0; i < count; i += 1) {
     const x = (Math.random() - 0.5) * 4.4
     const y = ((Math.random() + Math.random() + Math.random()) / 3 - 0.5) * 1.1
-    push(x, y, pick(DOT_COLORS), Math.random() < 0.1 ? 2 : 1, 0.35 + Math.random() * 0.6)
+    push(x, y, pick(colors), Math.random() < 0.1 ? 2 : 1, 0.35 + Math.random() * 0.6)
   }
 
   for (let i = 0; i < 120; i += 1) {
     const x = (Math.random() - 0.5) * 1.2
     const y = (Math.random() + Math.random() - 1) * 0.25
-    push(x, y, i % 3 === 0 ? '#fff1d6' : '#ffd08a', Math.random() < 0.3 ? 2 : 1, 1)
+    push(x, y, colors[i % colors.length], Math.random() < 0.3 ? 2 : 1, 1)
   }
 
   return points
 }
 
-export default function Backdrop() {
+export default function Backdrop({ theme }: { theme: 'dark' | 'light' }) {
   const ref = useRef<HTMLCanvasElement>(null)
 
   useEffect(() => {
@@ -119,6 +136,7 @@ export default function Backdrop() {
     const context = canvas.getContext('2d')
     if (!context) return
 
+    const palette = PALETTES[theme]
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)')
     const dpr = Math.min(window.devicePixelRatio || 1, 2)
     let width = 0
@@ -133,7 +151,7 @@ export default function Backdrop() {
     let scrollCurrent = window.scrollY
     let maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight)
     let nebulaStep = -1
-    const dots = buildDots(window.innerWidth < 640 ? 1200 : 2000)
+    const dots = buildDots(window.innerWidth < 640 ? 1200 : 2000, palette.dot)
 
     const nebula = document.createElement('canvas')
     const nebulaContext = nebula.getContext('2d')
@@ -150,8 +168,8 @@ export default function Backdrop() {
       const data = new Uint32Array(image.data.buffer)
       const unit = Math.min(bw, bh) / 2
       const zoom = 1 + progress * 0.9
-      const cosT = Math.cos(TILT)
-      const sinT = Math.sin(TILT)
+      const cosT = Math.cos(-0.38)
+      const sinT = Math.sin(-0.38)
 
       for (let y = 0; y < bh; y += 1) {
         const ny = (y - bh / 2) / unit
@@ -176,8 +194,8 @@ export default function Backdrop() {
           if (level === 0) continue
 
           const warmth = Math.min(1, core * 1.6 + n2 * 0.08)
-          const cool = COOL_RGB[level]
-          const warm = WARM_RGB[level]
+          const cool = palette.cool[level]
+          const warm = palette.warm[level]
           data[y * bw + x] = packRgb(
             Math.round(cool[0] + (warm[0] - cool[0]) * warmth),
             Math.round(cool[1] + (warm[1] - cool[1]) * warmth),
@@ -195,7 +213,7 @@ export default function Backdrop() {
       size: sizes[Math.floor(Math.random() * sizes.length)],
       phase: Math.random() * Math.PI * 2,
       speed: 0.3 + Math.random() * 0.9,
-      color: STAR_COLORS[Math.floor(Math.random() * STAR_COLORS.length)],
+      color: palette.star[Math.floor(Math.random() * palette.star.length)],
       parallax,
       alpha,
     })
@@ -213,7 +231,7 @@ export default function Backdrop() {
         arm: 2 + Math.floor(Math.random() * 4),
         phase: Math.random() * Math.PI * 2,
         speed: 0.4 + Math.random() * 0.6,
-        color: Math.random() < 0.6 ? '#c0caf5' : '#9ab8ff',
+        color: palette.star[Math.floor(Math.random() * palette.star.length)],
       }))
     }
 
@@ -254,8 +272,8 @@ export default function Backdrop() {
       context.drawImage(nebula, 0, 0, width, height)
 
       const zoom = 1 + progress * 0.9
-      const cosT = Math.cos(TILT)
-      const sinT = Math.sin(TILT)
+      const cosT = Math.cos(-0.38)
+      const sinT = Math.sin(-0.38)
       const unitCss = Math.min(width, height) / 2
       const gx = width / 2
       const gy = height / 2
@@ -324,7 +342,7 @@ export default function Backdrop() {
             const tailX = meteor.x - meteor.vx * i * 9
             const tailY = meteor.y - meteor.vy * i * 9
             context.globalAlpha = fade * (1 - i / 14) * 0.85
-            context.fillStyle = i < 3 ? '#e6e9f5' : '#7aa2f7'
+            context.fillStyle = i < 3 ? palette.meteorHead : palette.meteorTail
             const size = i < 3 ? 2 : 1
             context.fillRect(Math.round(tailX), Math.round(tailY), size, size)
           }
@@ -364,7 +382,7 @@ export default function Backdrop() {
       document.removeEventListener('visibilitychange', onVisibility)
       reduce.removeEventListener('change', start)
     }
-  }, [])
+  }, [theme])
 
   return <canvas ref={ref} aria-hidden="true" className="pointer-events-none fixed inset-0 z-0" />
 }

@@ -10,7 +10,17 @@ const links = [
   { href: '#contact', label: 'contact' },
 ]
 
-export default function Nav({ onOpenPalette, paletteOpen }: { onOpenPalette: () => void; paletteOpen: boolean }) {
+export default function Nav({
+  onOpenPalette,
+  paletteOpen,
+  themeChoice,
+  onCycleTheme,
+}: {
+  onOpenPalette: () => void
+  paletteOpen: boolean
+  themeChoice: 'auto' | 'dark' | 'light'
+  onCycleTheme: () => void
+}) {
   const [scrolled, setScrolled] = useState(false)
   const [active, setActive] = useState('')
   const [menuOpen, setMenuOpen] = useState(false)
@@ -78,8 +88,17 @@ export default function Nav({ onOpenPalette, paletteOpen }: { onOpenPalette: () 
 
         <button
           type="button"
+          onClick={onCycleTheme}
+          aria-label={`Theme: ${themeChoice}. Click to change.`}
+          className="ml-auto flex items-center rounded-lg border border-hairline bg-surface px-2.5 py-1.5 font-mono text-[13px] text-mute transition-colors hover:border-hairline-strong hover:text-ink max-md:min-h-11 md:ml-0"
+        >
+          {themeChoice}
+        </button>
+
+        <button
+          type="button"
           onClick={onOpenPalette}
-          className="ml-auto flex items-center gap-2 rounded-lg border border-hairline bg-surface px-2.5 py-1.5 text-[14px] text-mute transition-colors hover:border-hairline-strong hover:text-ink max-md:min-h-11 md:ml-0"
+          className="flex items-center gap-2 rounded-lg border border-hairline bg-surface px-2.5 py-1.5 text-[14px] text-mute transition-colors hover:border-hairline-strong hover:text-ink max-md:min-h-11"
           aria-haspopup="dialog"
           aria-expanded={paletteOpen}
           aria-keyshortcuts="Meta+K Control+K /"

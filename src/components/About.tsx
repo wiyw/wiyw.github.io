@@ -3,6 +3,7 @@ import { useGithub } from '../hooks/useGithub'
 import { timeAgo } from '../lib/format'
 import type { GithubEvent, GithubStatus } from '../types'
 import HeroTerminal from './HeroTerminal'
+import type { ThemeChoice } from '../lib/theme'
 import { Section } from './ui'
 
 const statusMeta: Record<GithubStatus, { label: string; dot: string }> = {
@@ -189,7 +190,7 @@ function GithubCard() {
   )
 }
 
-export default function About() {
+export default function About({ onSetTheme }: { onSetTheme: (choice: ThemeChoice) => void }) {
   return (
     <Section
       id="about"
@@ -211,7 +212,7 @@ export default function About() {
           </p>
 
           <div className="mt-8">
-            <HeroTerminal />
+            <HeroTerminal onSetTheme={onSetTheme} />
           </div>
         </div>
 

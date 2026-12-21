@@ -33,10 +33,12 @@ export default function CommandPalette({
   open,
   onClose,
   onOpenPost,
+  onToggleTheme,
 }: {
   open: boolean
   onClose: () => void
   onOpenPost: (slug: string) => void
+  onToggleTheme: () => void
 }) {
   const [query, setQuery] = useState('')
   const [active, setActive] = useState(0)
@@ -96,9 +98,16 @@ export default function CommandPalette({
         hint: 'rss',
         run: () => openUrl('/rss.xml'),
       },
+      {
+        id: 'theme-cycle',
+        group: 'elsewhere',
+        label: 'Theme · switch',
+        hint: 'auto / dark / light',
+        run: onToggleTheme,
+      },
     ]
     return [...navigate, ...projectCommands, ...writing, ...elsewhere]
-  }, [onOpenPost])
+  }, [onOpenPost, onToggleTheme])
 
   const filtered = useMemo(() => {
     const needle = query.trim().toLowerCase()

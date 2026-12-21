@@ -2,6 +2,7 @@ import { useRef, useState, type FormEvent, type KeyboardEvent } from 'react'
 import { neofetchSpecs, profile } from '../data/profile'
 import { projects } from '../data/projects'
 import { posts } from '../content/blog'
+import type { ThemeChoice } from '../lib/theme'
 
 type Line = { id: number; kind: 'command' | 'output'; text: string }
 
@@ -21,6 +22,7 @@ const responses: Record<string, string[]> = {
     'echo <t>   say it back',
     'date       the time here',
     'writing    posts',
+    'theme <m>  auto · dark · light',
     'sudo       no',
     'clear      wipe the screen',
   ],
@@ -71,7 +73,7 @@ const initial: Line[] = [
   { id: 5, kind: 'output', text: projectNames },
 ]
 
-export default function HeroTerminal() {
+export default function HeroTerminal({ onSetTheme }: { onSetTheme?: (choice: ThemeChoice) => void }) {
   const [lines, setLines] = useState<Line[]>(initial)
   const [input, setInput] = useState('')
   const [history, setHistory] = useState<string[]>([])
@@ -97,7 +99,17 @@ export default function HeroTerminal() {
     if (command === 'clear') {
       setLines([])
     } else {
-      const output = respond(command, arg)
+      let output = respond(command, arg)
+      if (command === 'theme') {
+        const value = arg.toLowerCase()
+        const next = (['auto', 'dark', 'light'].includes(value) ? value : null) as ThemeChoice | null
+        if (next && onSetTheme) {
+          onSetTheme(next)
+          output = [`theme: ${next}`]
+        } else {
+          output = ['usage: theme auto · dark · light']
+        }
+      }
       setLines((previous) => [
         ...previous,
         { id: idRef.current++, kind: 'command', text: raw },

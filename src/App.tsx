@@ -10,6 +10,7 @@ import Footer from './components/Footer'
 import CommandPalette from './components/CommandPalette'
 import Backdrop from './components/Backdrop'
 import { findPost } from './content/blog'
+import { useTheme } from './lib/theme'
 import type { Post } from './types'
 
 const PostReader = lazy(() => import('./components/PostReader'))
@@ -20,6 +21,7 @@ function postFromLocation(): Post | null {
 }
 
 export default function App() {
+  const { choice, theme, cycle, choose } = useTheme()
   const [paletteOpen, setPaletteOpen] = useState(false)
   const [post, setPost] = useState<Post | null>(postFromLocation)
 
@@ -63,7 +65,7 @@ export default function App() {
 
   return (
     <div className="relative min-h-screen bg-canvas">
-      <Backdrop />
+      <Backdrop theme={theme} />
       <div className="relative z-10">
         <a
         href="#content"
@@ -71,18 +73,18 @@ export default function App() {
       >
         skip to content
       </a>
-      <Nav onOpenPalette={() => setPaletteOpen(true)} paletteOpen={paletteOpen} />
+      <Nav onOpenPalette={() => setPaletteOpen(true)} paletteOpen={paletteOpen} themeChoice={choice} onCycleTheme={cycle} />
       <main id="content">
         <Hero />
         <Work />
         <Writing onOpenPost={openPost} />
         <Stack />
-        <About />
+        <About onSetTheme={choose} />
         <Contact />
       </main>
       <Footer />
       </div>
-      <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} onOpenPost={openPost} />
+      <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} onOpenPost={openPost} onToggleTheme={cycle} />
       {post && (
         <Suspense
           fallback={
