@@ -1,7 +1,11 @@
+import { useState } from 'react'
 import { neofetchSpecs, profile } from '../data/profile'
-import BlackHole from './BlackHole'
+import SpaceScene, { SCENES } from './SpaceScene'
 
 export default function Hero({ theme }: { theme: 'dark' | 'light' }) {
+  const [scene, setScene] = useState(0)
+  const current = SCENES[scene]
+
   return (
     <section id="top" className="flex min-h-[100svh] items-center pt-24 pb-16 md:pt-28 md:pb-20">
       <div className="mx-auto grid w-full max-w-6xl animate-rise items-center gap-14 px-6 md:px-8 lg:grid-cols-[1.02fr_0.98fr] lg:gap-16">
@@ -77,12 +81,18 @@ export default function Hero({ theme }: { theme: 'dark' | 'light' }) {
             <span className="ml-auto font-mono text-[13px] text-mute">zsh</span>
           </div>
           <div className="crt relative">
-            <BlackHole theme={theme} />
+            <SpaceScene scene={current.id} theme={theme} />
           </div>
           <div className="flex items-center justify-between border-t border-hairline px-4 py-2.5 font-mono text-[13px]">
-            <span className="text-mute">
-              <span className="text-green">$</span> ./blackhole --pixel
-            </span>
+            <button
+              type="button"
+              onClick={() => setScene((index) => (index + 1) % SCENES.length)}
+              className="flex items-center gap-1.5 text-mute underline-offset-4 transition-colors hover:text-ink hover:underline"
+            >
+              <span className="text-green">$</span>
+              <span>./{current.id} --pixel</span>
+              <span className="sr-only"> - show the next visualization</span>
+            </button>
             <span className="text-mute">120 × 120</span>
           </div>
         </div>
