@@ -1,8 +1,15 @@
 import { useEffect, useRef } from 'react'
 
 const GRID = 120
-const DISK_HEX = ['#2a1230', '#5c1f3a', '#9c2f3f', '#d94f3a', '#ff7a45', '#ffb86b', '#ffe0a3', '#fff6e0']
-const STAR_HEX = ['#2a2f45', '#3a4058', '#565f89', '#7aa2f7', '#c0caf5', '#e0af68']
+const DISK_HEX = {
+  dark: ['#2a1230', '#5c1f3a', '#9c2f3f', '#d94f3a', '#ff7a45', '#ffb86b', '#ffe0a3', '#fff6e0'],
+  light: ['#f7e9da', '#efd2b6', '#e3b591', '#d4956d', '#c1744c', '#a55530', '#82391b', '#5a240f'],
+}
+const STAR_HEX = {
+  dark: ['#2a2f45', '#3a4058', '#565f89', '#7aa2f7', '#c0caf5', '#e0af68'],
+  light: ['#9aa3b8', '#7f87a8', '#6b82c4', '#8a74c0', '#4b556b', '#c08a4a'],
+}
+const RING_HEX = { dark: '#ffe0a3', light: '#a55530' }
 
 function pack(hex: string): number {
   const n = parseInt(hex.slice(1), 16)
@@ -12,12 +19,9 @@ function pack(hex: string): number {
   return ((255 << 24) | (b << 16) | (g << 8) | r) >>> 0
 }
 
-const DISK = DISK_HEX.map(pack)
-const STARS = STAR_HEX.map(pack)
 const VOID = pack('#000000')
-const RING = pack('#ffe0a3')
 
-export default function BlackHole() {
+export default function BlackHole({ theme }: { theme: 'dark' | 'light' }) {
   const ref = useRef<HTMLCanvasElement>(null)
 
   useEffect(() => {
@@ -35,6 +39,10 @@ export default function BlackHole() {
     const image = bufferContext.createImageData(GRID, GRID)
     const pixels = new Uint32Array(image.data.buffer)
     const base = new Uint32Array(GRID * GRID)
+
+    const DISK = DISK_HEX[theme].map(pack)
+    const STARS = STAR_HEX[theme].map(pack)
+    const RING = pack(RING_HEX[theme])
 
     const put = (target: Uint32Array, x: number, y: number, color: number) => {
       if (x < 0 || y < 0 || x >= GRID || y >= GRID) return
@@ -161,7 +169,7 @@ export default function BlackHole() {
       document.removeEventListener('visibilitychange', onVisibility)
       reduce.removeEventListener('change', start)
     }
-  }, [])
+  }, [theme])
 
   return <canvas ref={ref} aria-hidden="true" className="block aspect-square w-full" />
 }

@@ -1,7 +1,7 @@
 import { neofetchSpecs, profile } from '../data/profile'
 import BlackHole from './BlackHole'
 
-export default function Hero() {
+export default function Hero({ theme }: { theme: 'dark' | 'light' }) {
   return (
     <section id="top" className="flex min-h-[100svh] items-center pt-24 pb-16 md:pt-28 md:pb-20">
       <div className="mx-auto grid w-full max-w-6xl animate-rise items-center gap-14 px-6 md:px-8 lg:grid-cols-[1.02fr_0.98fr] lg:gap-16">
@@ -68,7 +68,7 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className="screen-dark overflow-hidden rounded-xl border border-hairline bg-surface">
+        <div className="overflow-hidden rounded-xl border border-hairline bg-surface">
           <div className="flex items-center gap-2 border-b border-hairline px-4 py-2.5">
             <span className="h-2 w-2 bg-red/70" />
             <span className="h-2 w-2 bg-yellow/70" />
@@ -77,7 +77,7 @@ export default function Hero() {
             <span className="ml-auto font-mono text-[13px] text-mute">zsh</span>
           </div>
           <div className="crt relative">
-            <BlackHole />
+            <BlackHole theme={theme} />
           </div>
           <div className="flex items-center justify-between border-t border-hairline px-4 py-2.5 font-mono text-[13px]">
             <span className="text-mute">

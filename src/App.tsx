@@ -75,7 +75,7 @@ export default function App() {
       </a>
       <Nav onOpenPalette={() => setPaletteOpen(true)} paletteOpen={paletteOpen} themeChoice={choice} onCycleTheme={cycle} />
       <main id="content">
-        <Hero />
+        <Hero theme={theme} />
         <Work />
         <Writing onOpenPost={openPost} />
         <Stack />
