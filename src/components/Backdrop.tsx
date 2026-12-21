@@ -26,6 +26,8 @@ interface Meteor {
   vy: number
   life: number
   max: number
+  length: number
+  boost: number
 }
 
 interface Cross {
@@ -420,15 +422,19 @@ export default function Backdrop({ theme }: { theme: 'dark' | 'light' }) {
 
       if (!reduce.matches) {
         if (time > nextMeteor) {
+          const bright = Math.random() < 0.3
           meteors.push({
-            x: width * (0.55 + Math.random() * 0.4),
-            y: height * Math.random() * 0.45,
-            vx: -(0.28 + Math.random() * 0.22),
-            vy: 0.12 + Math.random() * 0.1,
+            x: width * (0.1 + Math.random() * 0.95),
+            y: height * Math.random() * 0.65,
+            vx: -(0.1 + Math.random() * 0.2),
+            vy: 0.05 + Math.random() * 0.09,
             life: 0,
-            max: 900 + Math.random() * 500,
+            max: bright ? 1500 + Math.random() * 700 : 800 + Math.random() * 500,
+            length: bright ? 22 + Math.floor(Math.random() * 8) : 8 + Math.floor(Math.random() * 6),
+            boost: bright ? 1 : 0.5,
           })
-          nextMeteor = time + 5000 + Math.random() * 5000
+          if (meteors.length > 12) meteors.shift()
+          nextMeteor = time + 220 + Math.random() * 380
         }
         meteors = meteors.filter((meteor) => meteor.life < meteor.max)
         for (const meteor of meteors) {
@@ -436,12 +442,12 @@ export default function Backdrop({ theme }: { theme: 'dark' | 'light' }) {
           meteor.x += meteor.vx * dt
           meteor.y += meteor.vy * dt
           const fade = 1 - meteor.life / meteor.max
-          for (let i = 0; i < 14; i += 1) {
-            const tailX = meteor.x - meteor.vx * i * 9
-            const tailY = meteor.y - meteor.vy * i * 9
-            context.globalAlpha = fade * (1 - i / 14) * 0.85
-            context.fillStyle = i < 3 ? palette.meteorHead : palette.meteorTail
-            const size = i < 3 ? 2 : 1
+          for (let i = 0; i < meteor.length; i += 1) {
+            const tailX = meteor.x - meteor.vx * i * 12
+            const tailY = meteor.y - meteor.vy * i * 12
+            context.globalAlpha = Math.min(1, fade * (1 - i / meteor.length) * 1.15 * meteor.boost)
+            context.fillStyle = i < 4 ? palette.meteorHead : palette.meteorTail
+            const size = i < 4 ? (meteor.boost > 0.7 ? 3 : 2) : i < 8 ? 2 : 1
             context.fillRect(Math.round(tailX), Math.round(tailY), size, size)
           }
         }

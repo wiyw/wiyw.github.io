@@ -19,6 +19,7 @@ const responses: Record<string, string[]> = {
     'neofetch   machine and rice',
     'projects   project index',
     'open <p>   open a project repo',
+    'cd <s>     jump to a section',
     'echo <t>   say it back',
     'date       the time here',
     'writing    posts',
@@ -47,6 +48,17 @@ function respond(name: string, arg: string): string[] {
       default:
         return [`cat: ${arg || '?'}: no such file`]
     }
+  }
+  if (name === 'cd') {
+    const target = arg.toLowerCase()
+    if (!target || target === '~' || target === '..') {
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+      return ['cd ~']
+    }
+    const element = document.getElementById(target)
+    if (!element) return [`cd: no such directory: ${arg}`]
+    element.scrollIntoView({ behavior: 'smooth' })
+    return [`cd ${target}`]
   }
   if (name === 'echo') return [arg]
   if (name === 'date') return [new Date().toString()]
@@ -145,7 +157,7 @@ export default function HeroTerminal({ onSetTheme }: { onSetTheme?: (choice: The
   }
 
   return (
-    <div className="overflow-hidden rounded-xl border border-hairline bg-surface">
+    <div className="flex h-full flex-col overflow-hidden rounded-xl border border-hairline bg-surface">
       <div className="flex items-center gap-2 border-b border-hairline px-4 py-2.5">
         <span className="h-2 w-2 bg-red/70" />
         <span className="h-2 w-2 bg-yellow/70" />
@@ -160,7 +172,7 @@ export default function HeroTerminal({ onSetTheme }: { onSetTheme?: (choice: The
         aria-live="polite"
         aria-label="Terminal output"
         tabIndex={0}
-        className="max-h-[300px] space-y-1 overflow-y-auto p-4 font-mono text-[14px] leading-relaxed md:p-5"
+        className="max-h-[320px] min-h-0 flex-1 space-y-1 overflow-y-auto p-4 font-mono text-[14px] leading-relaxed md:p-5 lg:max-h-none"
       >
         {lines.map((line) =>
           line.kind === 'command' ? (

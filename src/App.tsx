@@ -84,7 +84,7 @@ export default function App() {
       </main>
       <Footer />
       </div>
-      <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} onOpenPost={openPost} onToggleTheme={cycle} />
+      <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} onOpenPost={openPost} onSetTheme={choose} />
       {post && (
         <Suspense
           fallback={

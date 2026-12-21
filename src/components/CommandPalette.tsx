@@ -9,6 +9,7 @@ interface Command {
   group: 'navigate' | 'projects' | 'writing' | 'elsewhere'
   label: string
   hint?: string
+  keywords?: string
   run: () => void
 }
 
@@ -33,12 +34,12 @@ export default function CommandPalette({
   open,
   onClose,
   onOpenPost,
-  onToggleTheme,
+  onSetTheme,
 }: {
   open: boolean
   onClose: () => void
   onOpenPost: (slug: string) => void
-  onToggleTheme: () => void
+  onSetTheme: (choice: 'auto' | 'dark' | 'light') => void
 }) {
   const [query, setQuery] = useState('')
   const [active, setActive] = useState(0)
@@ -48,18 +49,20 @@ export default function CommandPalette({
   useFocusTrap(panelRef, open)
 
   const commands = useMemo<Command[]>(() => {
-    const navigate: Command[] = [
-      { id: 'nav-work', group: 'navigate', label: 'Work', hint: 'section', run: () => scrollToSection('work') },
-      { id: 'nav-writing', group: 'navigate', label: 'Writing', hint: 'section', run: () => scrollToSection('writing') },
-      { id: 'nav-stack', group: 'navigate', label: 'Stack', hint: 'section', run: () => scrollToSection('stack') },
-      { id: 'nav-about', group: 'navigate', label: 'About', hint: 'section', run: () => scrollToSection('about') },
-      { id: 'nav-contact', group: 'navigate', label: 'Contact', hint: 'section', run: () => scrollToSection('contact') },
-    ]
+    const navigate: Command[] = ['work', 'writing', 'stack', 'about', 'contact'].map((id) => ({
+      id: `nav-${id}`,
+      group: 'navigate',
+      label: id[0].toUpperCase() + id.slice(1),
+      hint: 'section',
+      keywords: `cd ${id} go ${id}`,
+      run: () => scrollToSection(id),
+    }))
     const projectCommands: Command[] = projects.map((project) => ({
       id: `project-${project.id}`,
       group: 'projects',
       label: project.name,
       hint: project.language,
+      keywords: `open ${project.id.toLowerCase()}`,
       run: () => openUrl(project.href),
     }))
     const writing: Command[] = posts.map((post) => ({
@@ -67,6 +70,7 @@ export default function CommandPalette({
       group: 'writing',
       label: post.title,
       hint: post.draft ? 'draft' : post.date,
+      keywords: `read ${post.slug}`,
       run: () => onOpenPost(post.slug),
     }))
     const elsewhere: Command[] = [
@@ -75,6 +79,7 @@ export default function CommandPalette({
         group: 'elsewhere',
         label: 'GitHub · wiyw',
         hint: 'github.com',
+        keywords: 'open github',
         run: () => openUrl(profile.github),
       },
       {
@@ -82,6 +87,7 @@ export default function CommandPalette({
         group: 'elsewhere',
         label: `Discord · ${profile.discord}`,
         hint: 'profile',
+        keywords: 'open discord',
         run: () => openUrl(profile.discordUrl),
       },
       {
@@ -96,24 +102,28 @@ export default function CommandPalette({
         group: 'elsewhere',
         label: 'Writing · RSS feed',
         hint: 'rss',
+        keywords: 'rss feed subscribe',
         run: () => openUrl('/rss.xml'),
       },
-      {
-        id: 'theme-cycle',
-        group: 'elsewhere',
-        label: 'Theme · switch',
-        hint: 'auto / dark / light',
-        run: onToggleTheme,
-      },
+      ...(['auto', 'dark', 'light'] as const).map((mode) => ({
+        id: `theme-${mode}`,
+        group: 'elsewhere' as const,
+        label: `Theme · ${mode}`,
+        hint: mode === 'auto' ? 'system' : mode,
+        keywords: `theme ${mode}`,
+        run: () => onSetTheme(mode),
+      })),
     ]
     return [...navigate, ...projectCommands, ...writing, ...elsewhere]
-  }, [onOpenPost, onToggleTheme])
+  }, [onOpenPost, onSetTheme])
 
   const filtered = useMemo(() => {
     const needle = query.trim().toLowerCase()
     if (!needle) return commands
     return commands.filter((command) =>
-      `${command.label} ${command.hint ?? ''} ${groupLabels[command.group]}`.toLowerCase().includes(needle),
+      `${command.label} ${command.hint ?? ''} ${command.keywords ?? ''} ${groupLabels[command.group]}`
+        .toLowerCase()
+        .includes(needle),
     )
   }, [commands, query])
 

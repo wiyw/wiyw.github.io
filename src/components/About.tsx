@@ -199,7 +199,7 @@ export default function About({ onSetTheme }: { onSetTheme: (choice: ThemeChoice
       aside="The short version, plus what the machine looks like right now"
     >
       <div className="grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14">
-        <div>
+        <div className="flex h-full flex-col">
           <p className="max-w-xl text-[17px] leading-relaxed text-body">
             I'm Greyson, <span className="font-mono text-ink">wiyw</span> online. I'm in high school, and most of my
             time goes into iOS firmware work: pulling IPSWs apart, diffing two releases, and chasing the
@@ -211,7 +211,7 @@ export default function About({ onSetTheme }: { onSetTheme: (choice: ThemeChoice
             often than it should.
           </p>
 
-          <div className="mt-8">
+          <div className="mt-8 flex min-h-0 flex-1 flex-col">
             <HeroTerminal onSetTheme={onSetTheme} />
           </div>
         </div>
