@@ -49,6 +49,7 @@ export default function CommandPalette({
     const navigate: Command[] = [
       { id: 'nav-work', group: 'navigate', label: 'Work', hint: 'section', run: () => scrollToSection('work') },
       { id: 'nav-writing', group: 'navigate', label: 'Writing', hint: 'section', run: () => scrollToSection('writing') },
+      { id: 'nav-stack', group: 'navigate', label: 'Stack', hint: 'section', run: () => scrollToSection('stack') },
       { id: 'nav-about', group: 'navigate', label: 'About', hint: 'section', run: () => scrollToSection('about') },
       { id: 'nav-contact', group: 'navigate', label: 'Contact', hint: 'section', run: () => scrollToSection('contact') },
     ]
@@ -174,16 +175,16 @@ export default function CommandPalette({
             }}
             onKeyDown={onInputKeyDown}
             placeholder="Jump to a project, post, or section"
-            className="h-12 min-w-0 flex-1 bg-transparent text-[14px] text-ink placeholder:text-mute focus:outline-none"
+            className="h-12 min-w-0 flex-1 bg-transparent text-[16px] text-ink placeholder:text-mute focus:outline-none"
             aria-label="Search commands"
           />
-          <kbd className="rounded border border-hairline px-1.5 py-0.5 font-mono text-[11px] text-mute">esc</kbd>
+          <kbd className="rounded border border-hairline px-1.5 py-0.5 font-mono text-[13px] text-mute">esc</kbd>
         </div>
 
         <div ref={listRef} className="max-h-[52vh] overflow-y-auto p-2">
           {grouped.map(({ group, items }) => (
             <div key={group} className="mb-1">
-              <div className="px-2.5 py-1.5 font-mono text-[11px] text-mute">{groupLabels[group]}</div>
+              <div className="px-2.5 py-1.5 font-mono text-[13px] text-mute">{groupLabels[group]}</div>
               {items.map((command) => {
                 const index = filtered.indexOf(command)
                 const isActive = index === active
@@ -194,7 +195,7 @@ export default function CommandPalette({
                     data-active={isActive}
                     onMouseEnter={() => setActive(index)}
                     onClick={() => run(command)}
-                    className={`flex w-full items-center gap-3 rounded-md px-2.5 py-2 text-left text-[13px] transition-colors ${
+                    className={`flex w-full items-center gap-3 rounded-md px-2.5 py-2 text-left text-[15px] transition-colors max-sm:min-h-11 ${
                       isActive
                         ? 'bg-surface-3 text-ink shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]'
                         : 'text-body'
@@ -202,7 +203,7 @@ export default function CommandPalette({
                   >
                     <span className="min-w-0 flex-1 truncate">{command.label}</span>
                     {command.hint && (
-                      <span className="shrink-0 font-mono text-[11px] text-mute">{command.hint}</span>
+                      <span className="shrink-0 font-mono text-[13px] text-mute">{command.hint}</span>
                     )}
                   </button>
                 )
@@ -211,13 +212,13 @@ export default function CommandPalette({
           ))}
 
           {filtered.length === 0 && (
-            <div className="px-3 py-10 text-center font-mono text-[12px] text-mute">
+            <div className="px-3 py-10 text-center font-mono text-[14px] text-mute">
               nothing matches “{query}”
             </div>
           )}
         </div>
 
-        <div className="flex items-center gap-4 border-t border-hairline px-4 py-2 font-mono text-[11px] text-mute">
+        <div className="flex items-center gap-4 border-t border-hairline px-4 py-2 font-mono text-[13px] text-mute">
           <span>↑↓ navigate</span>
           <span>↵ open</span>
           <span className="ml-auto">wiyw ~ command</span>

@@ -48,13 +48,13 @@ export default function PostReader({ post, onClose }: { post: Post; onClose: () 
           tabIndex={-1}
           className="animate-rise rounded-xl border border-hairline-strong bg-surface shadow-[0_32px_120px_-20px_rgba(0,0,0,0.9)] focus:outline-none"
         >
-          <header className="sticky top-0 z-10 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-t-xl border-b border-hairline bg-surface/95 px-5 py-3 font-mono text-[11px] text-mute backdrop-blur md:px-8">
+          <header className="sticky top-0 z-10 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-t-xl border-b border-hairline bg-surface/95 px-5 py-3 font-mono text-[13px] text-mute backdrop-blur md:px-8">
             <span className="truncate">cat ~/writing/{post.slug}.md</span>
             <span className="ml-auto tabular-nums">{formatDate(post.date)}</span>
             <button
               type="button"
               onClick={copyLink}
-              className="rounded border border-hairline px-2 py-0.5 transition-colors hover:border-hairline-strong hover:text-ink"
+              className="rounded border border-hairline px-2 py-0.5 transition-colors hover:border-hairline-strong hover:text-ink max-sm:inline-flex max-sm:min-h-11 max-sm:items-center"
             >
               {copied ? 'copied' : 'copy link'}
             </button>
@@ -62,7 +62,7 @@ export default function PostReader({ post, onClose }: { post: Post; onClose: () 
               type="button"
               onClick={onClose}
               aria-label="Close post"
-              className="rounded border border-hairline px-2 py-0.5 transition-colors hover:border-hairline-strong hover:text-ink"
+              className="rounded border border-hairline px-2 py-0.5 transition-colors hover:border-hairline-strong hover:text-ink max-sm:inline-flex max-sm:min-h-11 max-sm:items-center"
             >
               esc
             </button>
@@ -70,7 +70,7 @@ export default function PostReader({ post, onClose }: { post: Post; onClose: () 
 
           <div className="px-5 py-7 md:px-8 md:py-9">
             <h1 className="text-2xl font-medium text-ink md:text-3xl">{post.title}</h1>
-            <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px] text-mute">
+            <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[13px] text-mute">
               {post.tags.map((tag) => (
                 <span key={tag}>#{tag}</span>
               ))}

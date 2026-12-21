@@ -3,7 +3,7 @@ import { profile } from '../data/profile'
 export default function Footer() {
   return (
     <footer className="border-t border-hairline">
-      <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center gap-x-4 gap-y-2 px-6 py-8 font-mono text-[11px] text-mute md:px-8">
+      <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center gap-x-4 gap-y-2 px-6 py-8 font-mono text-[13px] text-mute md:px-8">
         <span>© 2026 greyson</span>
         <span className="text-hairline-strong">/</span>
         <span>built with react · vite · tailwind</span>

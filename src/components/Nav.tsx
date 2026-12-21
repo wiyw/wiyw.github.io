@@ -5,6 +5,7 @@ import { useFocusTrap } from '../lib/focus'
 const links = [
   { href: '#work', label: 'work' },
   { href: '#writing', label: 'writing' },
+  { href: '#stack', label: 'stack' },
   { href: '#about', label: 'about' },
   { href: '#contact', label: 'contact' },
 ]
@@ -52,9 +53,9 @@ export default function Nav({ onOpenPalette }: { onOpenPalette: () => void }) {
       }`}
     >
       <div className="mx-auto flex h-16 w-full max-w-6xl items-center gap-3 px-6 md:gap-6 md:px-8">
-        <a href="#top" className="group flex items-baseline gap-2">
-          <span className="font-mono text-[13px] font-semibold tracking-tight text-ink">wiyw</span>
-          <span className="hidden font-mono text-[11px] text-mute transition-colors group-hover:text-ink sm:inline">
+        <a href="#top" className="group flex items-baseline gap-2 max-sm:min-h-11 max-sm:items-center">
+          <span className="font-pixel text-[14px] text-ink">wiyw</span>
+          <span className="hidden font-mono text-[13px] text-mute transition-colors group-hover:text-ink sm:inline">
             ~/greyson
           </span>
         </a>
@@ -65,7 +66,7 @@ export default function Nav({ onOpenPalette }: { onOpenPalette: () => void }) {
               key={link.href}
               href={link.href}
               aria-current={active === link.href ? 'true' : undefined}
-              className={`rounded-md px-3 py-1.5 text-[13px] transition-colors hover:bg-surface-2 hover:text-ink ${
+              className={`rounded-md px-3 py-1.5 text-[15px] transition-colors hover:bg-surface-2 hover:text-ink ${
                 active === link.href ? 'bg-surface-2 text-ink' : 'text-mute'
               }`}
             >
@@ -77,11 +78,11 @@ export default function Nav({ onOpenPalette }: { onOpenPalette: () => void }) {
         <button
           type="button"
           onClick={onOpenPalette}
-          className="ml-auto flex items-center gap-2 rounded-lg border border-hairline bg-surface px-2.5 py-1.5 text-[12px] text-mute transition-colors hover:border-hairline-strong hover:text-ink max-md:min-h-11 md:ml-0"
+          className="ml-auto flex items-center gap-2 rounded-lg border border-hairline bg-surface px-2.5 py-1.5 text-[14px] text-mute transition-colors hover:border-hairline-strong hover:text-ink max-md:min-h-11 md:ml-0"
           aria-label="Open command palette"
         >
           <span>search</span>
-          <kbd className="hidden rounded border border-hairline px-1.5 py-0.5 font-mono text-[11px] text-mute sm:inline">
+          <kbd className="hidden rounded border border-hairline px-1.5 py-0.5 font-mono text-[13px] text-mute sm:inline">
             ⌘K
           </kbd>
         </button>
@@ -91,7 +92,7 @@ export default function Nav({ onOpenPalette }: { onOpenPalette: () => void }) {
           onClick={() => setMenuOpen(true)}
           aria-expanded={menuOpen}
           aria-controls="mobile-menu"
-          className="flex min-h-11 items-center rounded-lg border border-hairline bg-surface px-2.5 py-1.5 text-[12px] text-mute transition-colors hover:border-hairline-strong hover:text-ink md:hidden"
+          className="flex min-h-11 items-center rounded-lg border border-hairline bg-surface px-2.5 py-1.5 text-[14px] text-mute transition-colors hover:border-hairline-strong hover:text-ink md:hidden"
         >
           menu
         </button>
@@ -107,12 +108,12 @@ export default function Nav({ onOpenPalette }: { onOpenPalette: () => void }) {
           className="fixed inset-0 z-50 flex flex-col bg-canvas md:hidden"
         >
           <div className="flex h-16 items-center border-b border-hairline px-6">
-            <span className="font-mono text-[13px] text-ink">wiyw</span>
-            <span className="ml-2 font-mono text-[11px] text-mute">~/greyson</span>
+            <span className="font-mono text-[15px] text-ink">wiyw</span>
+            <span className="ml-2 font-mono text-[13px] text-mute">~/greyson</span>
             <button
               type="button"
               onClick={() => setMenuOpen(false)}
-              className="ml-auto rounded-lg border border-hairline px-3 py-1.5 font-mono text-[11px] text-mute transition-colors hover:border-hairline-strong hover:text-ink"
+              className="ml-auto rounded-lg border border-hairline px-3 py-1.5 font-mono text-[13px] text-mute transition-colors hover:border-hairline-strong hover:text-ink"
             >
               close
             </button>
@@ -126,13 +127,13 @@ export default function Nav({ onOpenPalette }: { onOpenPalette: () => void }) {
                 onClick={() => setMenuOpen(false)}
                 className="flex items-baseline gap-4 border-b border-hairline py-5 text-2xl text-ink first:border-t"
               >
-                <span className="font-mono text-[11px] text-mute">{String(index + 1).padStart(2, '0')}</span>
+                <span className="font-mono text-[13px] text-mute">{String(index + 1).padStart(2, '0')}</span>
                 {link.label}
               </a>
             ))}
           </nav>
 
-          <div className="flex items-center gap-5 border-t border-hairline px-6 py-6 font-mono text-[11px] text-mute">
+          <div className="flex items-center gap-5 border-t border-hairline px-6 py-6 font-mono text-[13px] text-mute">
             <a href={profile.github} target="_blank" rel="noreferrer" className="transition-colors hover:text-ink">
               github ↗
             </a>

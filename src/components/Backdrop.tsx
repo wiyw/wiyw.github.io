@@ -1,7 +1,114 @@
 import { useEffect, useRef } from 'react'
 
-const GAP = 28
-const ACCENT = '122, 162, 247'
+interface Star {
+  x: number
+  y: number
+  size: number
+  phase: number
+  speed: number
+  color: string
+  parallax: number
+  alpha: number
+}
+
+interface GalaxyDot {
+  x: number
+  y: number
+  color: string
+  size: number
+  alpha: number
+}
+
+interface Meteor {
+  x: number
+  y: number
+  vx: number
+  vy: number
+  life: number
+  max: number
+}
+
+interface Cross {
+  x: number
+  y: number
+  arm: number
+  phase: number
+  speed: number
+  color: string
+}
+
+const STAR_COLORS = ['#c0caf5', '#c0caf5', '#7aa2f7', '#7aa2f7', '#9ece6a', '#e0af68', '#828bb0']
+const DOT_COLORS = ['#c0caf5', '#9ab8ff', '#c9a6ff', '#ff9ad5', '#ffe0a3', '#7dcfff']
+
+const COOL = ['#0b0b14', '#101731', '#1a2450', '#2b3a74', '#44589e', '#6b82c4', '#9ab8ff', '#c9a6ff', '#ff9ad5']
+const WARM = ['#0b0b14', '#1a1020', '#331a2e', '#5c2a3c', '#8f4442', '#c96a4c', '#f0a05c', '#ffd08a', '#fff1d6']
+
+const BAYER = [
+  [0, 8, 2, 10],
+  [12, 4, 14, 6],
+  [3, 11, 1, 9],
+  [15, 7, 13, 5],
+]
+
+const TILT = -0.38
+
+const rgb = (hex: string): [number, number, number] => {
+  const n = parseInt(hex.slice(1), 16)
+  return [(n >> 16) & 255, (n >> 8) & 255, n & 255]
+}
+
+const COOL_RGB = COOL.map(rgb)
+const WARM_RGB = WARM.map(rgb)
+
+const packRgb = (r: number, g: number, b: number) => ((255 << 24) | (b << 16) | (g << 8) | r) >>> 0
+
+const hash2 = (x: number, y: number): number => {
+  let n = x * 374761393 + y * 668265263
+  n = (n ^ (n >> 13)) * 1274126177
+  n ^= n >> 16
+  return (n >>> 0) / 4294967295
+}
+
+const valueNoise = (x: number, y: number): number => {
+  const xi = Math.floor(x)
+  const yi = Math.floor(y)
+  const xf = x - xi
+  const yf = y - yi
+  const u = xf * xf * (3 - 2 * xf)
+  const v = yf * yf * (3 - 2 * yf)
+  const a = hash2(xi, yi)
+  const b = hash2(xi + 1, yi)
+  const c = hash2(xi, yi + 1)
+  const d = hash2(xi + 1, yi + 1)
+  return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v
+}
+
+const pick = (list: string[]) => list[Math.floor(Math.random() * list.length)]
+
+const wrap = (value: number, max: number) => ((value % max) + max) % max
+
+const bayerAt = (x: number, y: number) => (BAYER[y & 3][x & 3] + 0.5) / 16 - 0.5
+
+function buildDots(count: number): GalaxyDot[] {
+  const points: GalaxyDot[] = []
+  const push = (x: number, y: number, color: string, size: number, alpha: number) => {
+    points.push({ x, y, color, size, alpha })
+  }
+
+  for (let i = 0; i < count; i += 1) {
+    const x = (Math.random() - 0.5) * 4.4
+    const y = ((Math.random() + Math.random() + Math.random()) / 3 - 0.5) * 1.1
+    push(x, y, pick(DOT_COLORS), Math.random() < 0.1 ? 2 : 1, 0.35 + Math.random() * 0.6)
+  }
+
+  for (let i = 0; i < 120; i += 1) {
+    const x = (Math.random() - 0.5) * 1.2
+    const y = (Math.random() + Math.random() - 1) * 0.25
+    push(x, y, i % 3 === 0 ? '#fff1d6' : '#ffd08a', Math.random() < 0.3 ? 2 : 1, 1)
+  }
+
+  return points
+}
 
 export default function Backdrop() {
   const ref = useRef<HTMLCanvasElement>(null)
@@ -16,7 +123,99 @@ export default function Backdrop() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2)
     let width = 0
     let height = 0
+    let stars: Star[] = []
+    let crosses: Cross[] = []
+    let meteors: Meteor[] = []
+    let nextMeteor = 3000
+    let last = 0
     let raf = 0
+    let scrollTarget = window.scrollY
+    let scrollCurrent = window.scrollY
+    let maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight)
+    let nebulaStep = -1
+    const dots = buildDots(window.innerWidth < 640 ? 1200 : 2000)
+
+    const nebula = document.createElement('canvas')
+    const nebulaContext = nebula.getContext('2d')
+
+    const renderNebula = (progress: number) => {
+      if (!nebulaContext) return
+      const bw = width < 640 ? 160 : 260
+      const bh = Math.max(120, Math.round((bw * height) / width))
+      if (nebula.width !== bw || nebula.height !== bh) {
+        nebula.width = bw
+        nebula.height = bh
+      }
+      const image = nebulaContext.createImageData(bw, bh)
+      const data = new Uint32Array(image.data.buffer)
+      const unit = Math.min(bw, bh) / 2
+      const zoom = 1 + progress * 0.9
+      const cosT = Math.cos(TILT)
+      const sinT = Math.sin(TILT)
+
+      for (let y = 0; y < bh; y += 1) {
+        const ny = (y - bh / 2) / unit
+        for (let x = 0; x < bw; x += 1) {
+          const nx = (x - bw / 2) / unit
+          const zx = (nx * cosT - ny * sinT) * zoom
+          const zy = (nx * sinT + ny * cosT) * zoom
+
+          const warp = zy + 0.1 * Math.sin(zx * 1.6 + 0.8)
+          const band = Math.exp(-(warp * warp) / 0.2)
+          if (band < 0.02) continue
+
+          const n1 = valueNoise(zx * 1.4 + 7, zy * 1.4 + 3)
+          const n2 = valueNoise(zx * 3.8 + 2, zy * 3.8 + 9)
+          const n3 = valueNoise(zx * 9 + 5, zy * 9 + 1)
+          const clouds = 0.3 + n1 * 0.55 + n2 * 0.3 + n3 * 0.15
+          const rift = Math.max(0, 1 - Math.abs(valueNoise(zx * 2.6 + 4, zy * 5.5 + 6) - 0.48) * 5)
+          const core = Math.exp(-(zx * zx) / 0.55) * band
+          const value = band * clouds * 0.62 * (1 - rift * band * 0.8) + core * 0.3
+
+          const level = Math.max(0, Math.min(8, Math.round(value * 7.5 + bayerAt(x, y) * 0.9)))
+          if (level === 0) continue
+
+          const warmth = Math.min(1, core * 1.6 + n2 * 0.08)
+          const cool = COOL_RGB[level]
+          const warm = WARM_RGB[level]
+          data[y * bw + x] = packRgb(
+            Math.round(cool[0] + (warm[0] - cool[0]) * warmth),
+            Math.round(cool[1] + (warm[1] - cool[1]) * warmth),
+            Math.round(cool[2] + (warm[2] - cool[2]) * warmth),
+          )
+        }
+      }
+
+      nebulaContext.putImageData(image, 0, 0)
+    }
+
+    const makeStar = (parallax: number, alpha: number, sizes: number[]): Star => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      size: sizes[Math.floor(Math.random() * sizes.length)],
+      phase: Math.random() * Math.PI * 2,
+      speed: 0.3 + Math.random() * 0.9,
+      color: STAR_COLORS[Math.floor(Math.random() * STAR_COLORS.length)],
+      parallax,
+      alpha,
+    })
+
+    const build = () => {
+      const area = width * height
+      stars = [
+        ...Array.from({ length: Math.round(area / 18000) }, () => makeStar(0.06, 0.3, [1])),
+        ...Array.from({ length: Math.round(area / 36000) }, () => makeStar(0.14, 0.5, [1, 1, 2])),
+        ...Array.from({ length: Math.round(area / 95000) }, () => makeStar(0.28, 0.75, [2, 2, 3])),
+      ]
+      crosses = Array.from({ length: 7 }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        arm: 2 + Math.floor(Math.random() * 4),
+        phase: Math.random() * Math.PI * 2,
+        speed: 0.4 + Math.random() * 0.6,
+        color: Math.random() < 0.6 ? '#c0caf5' : '#9ab8ff',
+      }))
+    }
 
     const resize = () => {
       width = window.innerWidth
@@ -26,21 +225,113 @@ export default function Backdrop() {
       canvas.style.width = `${width}px`
       canvas.style.height = `${height}px`
       context.setTransform(dpr, 0, 0, dpr, 0, 0)
+      maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight)
+      nebulaStep = -1
+      build()
+    }
+
+    const onScroll = () => {
+      scrollTarget = window.scrollY
+      maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight)
     }
 
     const draw = (time: number) => {
+      const dt = last ? Math.min(50, time - last) : 16
+      last = time
       context.clearRect(0, 0, width, height)
-      const phase = time / 1000
-      for (let level = 0; level < 6; level += 1) {
-        context.fillStyle = `rgba(${ACCENT}, ${0.05 + level * 0.045})`
-        for (let x = GAP / 2; x < width; x += GAP) {
-          for (let y = GAP / 2; y < height; y += GAP) {
-            const wave = Math.sin((x + y * 0.7) * 0.011 - phase * 0.6)
-            const bucket = Math.min(5, Math.max(0, Math.floor((wave + 1) * 3)))
-            if (bucket === level) context.fillRect(x, y, 2, 2)
+
+      scrollCurrent += (scrollTarget - scrollCurrent) * 0.08
+      if (Math.abs(scrollTarget - scrollCurrent) < 0.5) scrollCurrent = scrollTarget
+      const shift = reduce.matches ? 0 : scrollCurrent
+      const progress = reduce.matches ? 0 : Math.min(1, Math.max(0, shift / maxScroll))
+
+      const step = Math.round(progress * 100)
+      if (step !== nebulaStep) {
+        renderNebula(progress)
+        nebulaStep = step
+      }
+      context.imageSmoothingEnabled = false
+      context.drawImage(nebula, 0, 0, width, height)
+
+      const zoom = 1 + progress * 0.9
+      const cosT = Math.cos(TILT)
+      const sinT = Math.sin(TILT)
+      const unitCss = Math.min(width, height) / 2
+      const gx = width / 2
+      const gy = height / 2
+
+      for (const dot of dots) {
+        const x = gx + (dot.x * cosT - dot.y * sinT) * unitCss * zoom
+        const y = gy + (dot.x * sinT + dot.y * cosT) * unitCss * zoom
+        if (x < -4 || y < -4 || x > width + 4 || y > height + 4) continue
+        context.globalAlpha = dot.alpha
+        context.fillStyle = dot.color
+        context.fillRect(Math.round(x), Math.round(y), dot.size, dot.size)
+      }
+
+      for (const star of stars) {
+        if (!reduce.matches) {
+          star.x -= (star.parallax * 4 * dt) / 1000
+          if (star.x < -4) {
+            star.x = width + 4
+            star.y = Math.random() * height
+          }
+        }
+        const x = wrap(star.x, width + 8) - 4
+        const y = wrap(star.y - shift * star.parallax, height + 8) - 4
+        const wave = 0.5 + 0.5 * Math.sin(time * 0.001 * star.speed + star.phase)
+        context.globalAlpha = star.alpha * (reduce.matches ? 0.7 : 0.3 + wave * 0.7)
+        context.fillStyle = star.color
+        context.fillRect(Math.round(x), Math.round(y), star.size, star.size)
+      }
+
+      for (const cross of crosses) {
+        const x = Math.round(wrap(cross.x - shift * 0.18, width))
+        const y = Math.round(wrap(cross.y - shift * 0.18, height))
+        const twinkle = 0.5 + 0.5 * Math.sin(time * 0.001 * cross.speed + cross.phase)
+        const baseAlpha = 0.3 + twinkle * 0.55
+        context.fillStyle = cross.color
+        context.globalAlpha = baseAlpha
+        context.fillRect(x, y, 2, 2)
+        for (let i = 1; i <= cross.arm; i += 1) {
+          context.globalAlpha = baseAlpha * (1 - i / (cross.arm + 1))
+          context.fillRect(x - i, y, 1, 2)
+          context.fillRect(x + 1 + i, y, 1, 2)
+          context.fillRect(x, y - i, 2, 1)
+          context.fillRect(x, y + 1 + i, 2, 1)
+        }
+      }
+
+      if (!reduce.matches) {
+        if (time > nextMeteor) {
+          meteors.push({
+            x: width * (0.55 + Math.random() * 0.4),
+            y: height * Math.random() * 0.45,
+            vx: -(0.28 + Math.random() * 0.22),
+            vy: 0.12 + Math.random() * 0.1,
+            life: 0,
+            max: 900 + Math.random() * 500,
+          })
+          nextMeteor = time + 5000 + Math.random() * 5000
+        }
+        meteors = meteors.filter((meteor) => meteor.life < meteor.max)
+        for (const meteor of meteors) {
+          meteor.life += dt
+          meteor.x += meteor.vx * dt
+          meteor.y += meteor.vy * dt
+          const fade = 1 - meteor.life / meteor.max
+          for (let i = 0; i < 14; i += 1) {
+            const tailX = meteor.x - meteor.vx * i * 9
+            const tailY = meteor.y - meteor.vy * i * 9
+            context.globalAlpha = fade * (1 - i / 14) * 0.85
+            context.fillStyle = i < 3 ? '#e6e9f5' : '#7aa2f7'
+            const size = i < 3 ? 2 : 1
+            context.fillRect(Math.round(tailX), Math.round(tailY), size, size)
           }
         }
       }
+
+      context.globalAlpha = 1
     }
 
     const loop = (time: number) => {
@@ -50,11 +341,9 @@ export default function Backdrop() {
 
     const start = () => {
       cancelAnimationFrame(raf)
-      if (reduce.matches) {
-        draw(0)
-      } else {
-        raf = requestAnimationFrame(loop)
-      }
+      last = 0
+      if (reduce.matches) draw(0)
+      else raf = requestAnimationFrame(loop)
     }
 
     const onVisibility = () => {
@@ -65,11 +354,13 @@ export default function Backdrop() {
     resize()
     start()
     window.addEventListener('resize', resize)
+    window.addEventListener('scroll', onScroll, { passive: true })
     document.addEventListener('visibilitychange', onVisibility)
     reduce.addEventListener('change', start)
     return () => {
       cancelAnimationFrame(raf)
       window.removeEventListener('resize', resize)
+      window.removeEventListener('scroll', onScroll)
       document.removeEventListener('visibilitychange', onVisibility)
       reduce.removeEventListener('change', start)
     }

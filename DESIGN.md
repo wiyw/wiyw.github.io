@@ -1,100 +1,107 @@
 # wiyw.github.io
 
-Design record for Greyson's portfolio. Raycast's structure, Tokyo Night's palette, Inter for voice, JetBrains Mono for anything the machine would say.
+Design record for Greyson's portfolio. Pixel-art deep space, Tokyo Night at the edges, pixel type everywhere.
 
 ## 1. Direction
 
 - **Product.** A portfolio for Greyson (wiyw): iOS firmware reverse engineering, patch diffing and CVE work, with Linux ricing on the side.
-- **Character.** Exact, nocturnal, quietly wry.
-- **World.** A firmware workbench at night: terminal phosphor, IPSW archives, decompiler panes, Tokyo Night.
-- **Moments.** The jb-research diff panel with real build pairs and counts, and the hero prompt card.
-- **Signature.** The green `$` with a blue block cursor, in exactly three places.
+- **Character.** Exact, nocturnal, quietly playful.
+- **World.** A deep-space observatory run from a terminal: a black hole, a Milky Way band, star fields, IPSW archives.
+- **Moments.** The pixel black hole in the hero, the jb-research diff panel, and the interactive console in About.
+- **Signature.** The four-point pixel star, beside section indexes and the hero role line.
 
 ## 2. Visual Theme & Atmosphere
 
-Professional developer console, not a terminal emulator. Near-black canvas, hairline 1px borders, a tight surface ladder, one white pill CTA, generous section rhythm. The terminal survives as a motif: one hero card, one diff panel in the featured project, and a `$` prompt wherever machine output is shown. Nothing glows, nothing floats, no color washes.
+A pixel-art space site rendered with restraint. Near-black ink canvas, a drifting star field with a dust band and the occasional meteor, chunky warm accretion colors only inside the hero's black hole canvas. Chrome stays quiet: 1px hairlines, square corners, mono metadata, one blue accent. Every word is set in a pixel face; the joke is in the pixels, not in the copy.
 
 ## 3. Color
 
 ```
---color-canvas:          #0d0e14   /* page */
---color-canvas-soft:     #10111a   /* inset code/diff panels */
---color-surface:         #13141d   /* cards, nav */
---color-surface-2:       #191b27   /* hover */
---color-surface-3:       #202232   /* active palette row */
+--color-canvas:          #07070d   /* deep space */
+--color-canvas-soft:     #0b0b14   /* inset panels */
+--color-surface:         #0f1019   /* cards */
+--color-surface-2:       #161726   /* hover */
+--color-surface-3:       #1e2032   /* active palette row */
 
---color-hairline:        #232534   /* 1px borders */
---color-hairline-strong: #2f3245   /* stronger borders, dialogs */
+--color-hairline:        #22243a
+--color-hairline-strong: #303352
 
---color-ink:             #c0caf5   /* headings, active text */
---color-body:            #a9b1d6   /* body text */
---color-mute:            #8b93b3   /* meta, captions, labels */
+--color-ink:             #e6e9f5   /* headings, active text */
+--color-body:            #a9b1d6   /* body */
+--color-mute:            #828bb0   /* meta, captions, labels */
 
---color-blue:            #7aa2f7   /* the one accent: links, focus, selection */
+--color-blue:            #7aa2f7   /* the one accent */
+--color-amber:           #ffb86b   /* accretion, inside the canvas only */
+
 --color-green:           #9ece6a   /* additions, success, prompt */
 --color-yellow:          #e0af68   /* changed, warning, draft */
 --color-red:             #f7768e   /* removals, errors */
 ```
 
-Rules: one ink-tinted neutral ramp; three text roles; blue is the only accent and covers a few percent of the page. Green, yellow and red are semantic only, on diff numbers, status dots and the prompt. No second hue in the chrome. `mute` is the floor for readable text and stays near 4.5:1 on every surface.
+One ink-tinted neutral ramp, three text roles, one blue accent. Warm hues appear only inside the black hole artwork; green/yellow/red in chrome are semantic. No hue gradients on surfaces, no glow, no violet.
 
 ## 4. Type
 
-- **Sans:** Inter (400/500), headings, body, nav, buttons.
-- **Mono:** JetBrains Mono (400/500), prompts, dates, diffs, chips, code, metadata.
-- Scale: 11 (micro mono), 12 (mono meta), 13 (small), 14 (prose), 15 (body), 18 (lead), 20 (contact lead), 24/30 (card and reader titles), 40 (section titles), 52/76 (hero).
-- Sentence case everywhere. No uppercase tracked labels. Negative tracking only on display sizes: `-0.02em` from 40px, `-0.03em` from 56px. Weights 400 to 600, 600 only on the hero name.
+All text is pixel type. Three faces, each with a job:
+
+- **Pixelify Sans** (400/500) - body, nav, buttons, prose, card copy.
+- **VT323** (400) - mono: prompts, dates, diffs, tags, code, terminal, metadata.
+- **Silkscreen** (400) - display only: wordmark, hero name, section indexes, stack group labels.
+
+Scale after the pixel pass: 12-13 micro, 14 mono, 15 small, 16 prose, 17 body, 20 lead, 24-30 card titles, 34 section titles, 64 hero name. No negative tracking anywhere: pixel faces set their own rhythm. Weights 400-500, 600 rare.
 
 ## 5. Components
 
-- **Buttons.** Primary: ink fill, canvas text, pill. Secondary: transparent, 1px `hairline-strong`, radius 10. Keycaps radius 4.
-- **Cards.** `surface`, 1px `hairline`, radius 12. Hover: `hairline-strong` + `surface-2`. No shadows on cards; overlays (palette, reader) keep one neutral shadow.
-- **Chips.** None as boxes. Tags and topics are quiet mono text with `#`; statuses are a 1.5px dot plus mono text.
-- **Diff panel.** `canvas-soft` inset, mono. Columns area / +new / -gone / ~changed, tabular, colored by meaning. A change-mix bar (yellow changed, green new, red gone) is its rich moment, built from the same real counts.
-- **Nav.** Fixed 64px bar, transparent until scroll, then `canvas/85` + blur + hairline. Wordmark `wiyw`, path `~/greyson`, `⌘K` keycap.
-- **Command palette.** `surface`, `hairline-strong`, radius 12, grouped Navigate / Projects / Writing / Elsewhere, active row `surface-3` with a 1px inset highlight.
-- **Writing rows.** Hairline-separated buttons; date mono, title ink, summary mute, tags mute; hover surface and blue title. Drafts read `wip`; the section aside carries `rss ↗`, and `/rss.xml` is generated at build from the published posts.
-- **Signature prompt.** `$` in green, command in ink, output in mute, cursor as a static blue block. The hero terminal is interactive: `help`, `ls`, `cat <file>`, `neofetch`, `projects`, `writing`, `clear`, with `↑`/`↓` history.
+- **Buttons.** Primary: ink fill, canvas text, 2px radius, a hard 3px offset shadow in `hairline-strong` that presses down on click. Secondary: transparent, 1px `hairline-strong`, 2px radius. No pills.
+- **Cards.** `surface`, 1px `hairline`, 2px radius. Hover: `hairline-strong` + `surface-2`, 2px lift. No shadows on cards; overlays keep one neutral shadow.
+- **Window chrome.** Square traffic-light dots, mono path title.
+- **Pixel star.** 4px squares in a plus, blue, 12px total; beside section indexes and the hero role line.
+- **Black hole card.** Window chrome, a 120x120 pixel canvas scaled crisply, footer with `$ ./blackhole --pixel` and the grid size. Warm accretion disk on a black event horizon; a blue galaxy spiral in the corner.
+- **Diff panel.** `canvas-soft` inset, mono, area / +new / -gone / ~changed, tabular, semantic colors, plus the change-mix bar.
+- **Console.** Interactive terminal in About: `help`, `ls`, `cat <file>`, `neofetch`, `projects`, `writing`, `whoami`, `clear`, with `↑`/`↓` history.
+- **Stack.** Four grouped columns (languages, reverse engineering, systems, web) on a hairline rule, group label in Silkscreen blue, items in body type.
+- **Nav.** Fixed 64px bar, transparent until scroll, then `canvas/85` + blur + hairline. Pixel wordmark, mono path, `⌘K` keycap.
+- **Command palette.** `surface`, `hairline-strong`, 2px radius, grouped Navigate / Projects / Writing / Elsewhere, active row `surface-3` with a 1px inset highlight.
 
 ## 6. Layout
 
 - 72rem container, 24px gutters, 32px on desktop.
 - Sections separated by hairlines, 64px vertical padding mobile, 96px desktop.
-- Hero: two columns on `lg` (copy / terminal), single column below, and the hero fills the first screen (`min-h-[100svh]`).
-- Featured project: two columns on `lg` (copy / diff panel).
-- Projects: a 6-column grid with a rhythm, one wide lead card and three compact cards. Not four identical tiles.
-- About: copy and specs left, live GitHub card right.
-- Radius ladder: 4 keycaps, 6 tags and rows, 10 controls, 12 cards and dialogs, pill only for the primary CTA.
+- Hero: copy left, black hole card right on `lg`, stacked below; fills the first screen.
+- Work: featured card, then a wide lead project card and five compact cards (three at 2 columns, two at 3).
+- Writing rows, then Stack, then About (copy + console left, GitHub card right), then Contact.
+- Radius ladder: 0-2px everywhere; only dots stay round.
 
 ## 7. Motion
 
-One curve: `cubic-bezier(0.22, 1, 0.36, 1)`, 150ms default. Hover is a color or surface step, and a linked card lifts 2px. The palette and reader fade and rise 6px; the hero enters once on load. No looping motion except the GitHub loading skeleton. No parallax, no tilt, no scale on hover, no blinking cursors.
+One curve: `cubic-bezier(0.22, 1, 0.36, 1)`, 150ms default. The background is a tilted Milky Way band with a warm bulge and dust rifts that zooms in as you scroll, under three parallax star layers, cross stars and occasional shooting stars; the hero accretion disk rotates slowly. Both canvases pause when the tab is hidden and render one static frame under `prefers-reduced-motion`. Hover is a color or surface step (cards lift 2px); the primary button presses into its shadow; the palette and reader fade and rise 6px. No parallax on content, no tilt, no blinking cursors.
 
 ## 8. Responsive
 
-- Nav links collapse under `md`; the `⌘K` button stays.
-- Hero stacks copy above the terminal card; the featured diff panel drops below its copy.
+- Nav links collapse under `md` into a full-screen menu; the `⌘K` button stays.
+- Hero stacks copy above the black hole card.
+- Work grid collapses to one column; the diff panel drops below its copy.
+- Stack groups go 4 → 2 → 1 columns.
 - Writing rows drop the date column under `md`.
-- The reader keeps a sticky header and 20px card padding.
-- Diff tables and code scroll horizontally rather than wrapping.
+- The reader keeps a sticky header.
 
 ## 9. Do / Don't
 
 **Do**
-- Keep one accent for action and let semantic colors do the rest.
+- Keep the pixel language in the type, the art and the small marks; keep the reading surfaces calm.
 - Use mono for anything that reads as data.
 - Show real content: real diff numbers, firmware versions, repo names.
 - Separate with hairlines and surface steps, not shadows.
 
 **Don't**
-- Rebuild the site as a fake shell.
-- Mix a third typeface.
-- Put a second hue in the chrome.
-- Add gradient washes, glows, or gradient text.
+- Turn the page into an 8-bit game: no chunky borders on every box, no pixel gradients.
+- Mix a non-pixel typeface in.
+- Put warm accretion colors in the chrome.
+- Add hue gradients, glow, or gradient text.
 - Hardcode GitHub data the API already provides.
 
 ## 10. Agent Prompt Guide
 
-Bias: near-black `#0d0e14`, ink `#c0caf5`, three text roles from one ramp, one blue `#7aa2f7` accent, semantic green/yellow/red only in diffs and statuses, Inter headlines, JetBrains Mono for all data, 1px hairlines, 12px cards, one white pill CTA, terminal as motif only, `⌘K` palette, jb-research featured, a wide-plus-compact project rhythm.
+Bias: near-black `#07070d` canvas with a drifting pixel star field and meteors, ink `#e6e9f5`, three text roles from one ramp, one blue `#7aa2f7` accent, Pixelify Sans body, VT323 mono, Silkscreen display only, 1px hairlines, 2px corners, hard-offset primary buttons, a warm pixel black hole as the hero moment, pixel stars as the signature, jb-research featured, geohunt led, Inversion Studios and its projects included, plus a grouped Stack section.
 
-Reject: shell emulators, neon, gradients, glassmorphism, uppercase tracked eyebrows, emoji icons, purple action colors, fabricated metrics, looping decorative motion.
+Reject: non-pixel fonts, violet gradients, neon glow, glassmorphism, emoji icons, fabricated metrics, looping decorative motion outside the space canvases.

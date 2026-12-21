@@ -30,6 +30,16 @@ export const projects: Project[] = [
     ],
   },
   {
+    id: 'geohunt',
+    name: 'geohunt',
+    language: 'Go',
+    tagline: 'OSINT image and video geolocation in one Go binary, zero API keys.',
+    description:
+      'Ranks where a photo, video, folder or social URL was taken using embedded metadata, frame extraction, CPU OCR, an optional local vision model, OpenStreetMap, historical weather and audio Doppler. Local-first: every external tool is optional and it degrades instead of failing.',
+    href: 'https://github.com/wiyw/geohunt',
+    topics: ['osint', 'geolocation', 'go', 'openstreetmap'],
+  },
+  {
     id: 'inversionstudios',
     name: 'Inversion Studios',
     tagline: 'Real estate photography and 3D modeling.',
@@ -40,14 +50,24 @@ export const projects: Project[] = [
     topics: ['real-estate', 'photography', '3d', 'studio'],
   },
   {
-    id: 'lfs-build',
-    name: 'lfs-build',
-    language: 'Shell',
-    tagline: 'yes i am building linux arm from scratch you cant stop me',
+    id: 'resolve-free-suite',
+    name: 'resolve-free-suite',
+    language: 'Python',
+    tagline: 'All-in-one external automation suite for DaVinci Resolve Free on macOS',
     description:
-      'Linux From Scratch, cross-built for ARM. Toolchain, kernel, and a bootable image, one script at a time.',
-    href: 'https://github.com/wiyw/lfs-build',
-    topics: ['linux', 'arm', 'lfs'],
+      'Generates OTIO, FCPXML, EDL and SRT outside Resolve and imports them back: beat sync, silence cutting, captions, vertical reframe, proxies, loudness. Built with PyQt6.',
+    href: 'https://github.com/InversionStudios/resolve-free-suite',
+    topics: ['davinci-resolve', 'pyqt6', 'automation', 'macos'],
+  },
+  {
+    id: 'davinci-auto-marker',
+    name: 'davinci-auto-marker',
+    language: 'Python',
+    tagline: 'Detect beats, drops and song sections, then export timeline markers',
+    description:
+      'A CLI engine that writes markers for DaVinci Resolve, Final Cut Pro and Premiere Pro as EDL, FCPXML and OTIO. Also the engine under resolve-free-suite.',
+    href: 'https://github.com/InversionStudios/davinci-auto-marker',
+    topics: ['audio', 'beat-detection', 'davinci-resolve', 'python'],
   },
   {
     id: 'SekaiPop',
@@ -73,7 +93,6 @@ export const projects: Project[] = [
 
 export const otherRepos = [
   { name: 'jb-research-analysis', href: 'https://github.com/wiyw/jb-research-analysis' },
-  { name: 'davinci-auto-marker', href: 'https://github.com/wiyw/davinci-auto-marker' },
   { name: 'capplayground', href: 'https://github.com/wiyw/capplayground' },
   { name: 'orbi-app-security-pocs', href: 'https://github.com/wiyw/orbi-app-security-pocs' },
   { name: 'slack-clone', href: 'https://github.com/wiyw/slack-clone' },

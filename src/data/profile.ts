@@ -19,9 +19,9 @@ export const neofetchSpecs: Spec[] = [
   { key: 'shell', value: 'zsh + powerlevel10k' },
   { key: 'term', value: 'rex · kitty' },
   { key: 'editor', value: 'nvim · zed' },
-  { key: 'langs', value: 'python · rust · qml · nix' },
+  { key: 'langs', value: 'go · python · rust · qml · nix' },
   { key: 'focus', value: 'iOS RE · patch diffing · CVEs' },
-  { key: 'now', value: 'jb-research · unoq-llm · lfs-build' },
+  { key: 'now', value: 'jb-research · geohunt · unoq-llm' },
   { key: 'rice', value: 'Tokyo Night, mostly' },
   { key: 'loc', value: 'California, US' },
 ]

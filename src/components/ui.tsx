@@ -18,16 +18,17 @@ export function Section({
       <div className="mx-auto w-full max-w-6xl px-6 md:px-8">
         <header className="mb-10 flex flex-wrap items-end justify-between gap-x-10 gap-y-4 md:mb-14">
           <div>
-            <div className="flex items-center gap-2 font-mono text-[11px]">
-              <span className="text-mute">{index}</span>
+            <div className="flex items-center gap-2 font-pixel text-[12px]">
+              <span aria-hidden="true" className="pixel-star" />
+              <span className="text-blue">{index}</span>
               <span className="text-hairline-strong">/</span>
               <span className="text-mute">{title.toLowerCase()}</span>
             </div>
-            <h2 className="mt-3 text-3xl font-medium tracking-[-0.02em] text-ink md:text-[40px] md:leading-[1.1]">
+            <h2 className="mt-3 text-3xl font-medium text-ink md:text-[34px] md:leading-[1.1]">
               {title}
             </h2>
           </div>
-          {aside && <p className="max-w-sm pb-1 text-[14px] leading-relaxed text-mute">{aside}</p>}
+          {aside && <p className="max-w-sm pb-1 text-[16px] leading-relaxed text-mute">{aside}</p>}
         </header>
         {children}
       </div>

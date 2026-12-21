@@ -8,8 +8,8 @@ const components: Components = {
       {children}
     </h2>
   ),
-  h3: ({ children }) => <h3 className="mt-6 mb-2 text-[15px] font-medium text-ink">{children}</h3>,
-  p: ({ children }) => <p className="my-3 text-[14px] leading-[1.75] text-body">{children}</p>,
+  h3: ({ children }) => <h3 className="mt-6 mb-2 text-[17px] font-medium text-ink">{children}</h3>,
+  p: ({ children }) => <p className="my-3 text-[16px] leading-[1.75] text-body">{children}</p>,
   a: ({ children, href }) => (
     <a
       href={href}
@@ -21,12 +21,12 @@ const components: Components = {
     </a>
   ),
   ul: ({ children }) => (
-    <ul className="my-3 list-disc space-y-1.5 pl-5 text-[14px] leading-relaxed text-body marker:text-hairline-strong">
+    <ul className="my-3 list-disc space-y-1.5 pl-5 text-[16px] leading-relaxed text-body marker:text-hairline-strong">
       {children}
     </ul>
   ),
   ol: ({ children }) => (
-    <ol className="my-3 list-decimal space-y-1.5 pl-5 text-[14px] leading-relaxed text-body marker:text-hairline-strong">
+    <ol className="my-3 list-decimal space-y-1.5 pl-5 text-[16px] leading-relaxed text-body marker:text-hairline-strong">
       {children}
     </ol>
   ),
@@ -35,32 +35,32 @@ const components: Components = {
     const block = /language-/.test(className ?? '')
     if (block) return <code className={className}>{children}</code>
     return (
-      <code className="rounded border border-hairline bg-surface-2 px-1.5 py-0.5 font-mono text-[12px] text-ink">
+      <code className="rounded border border-hairline bg-surface-2 px-1.5 py-0.5 font-mono text-[14px] text-ink">
         {children}
       </code>
     )
   },
   pre: ({ children }) => (
-    <pre className="my-4 overflow-x-auto rounded-lg border border-hairline bg-canvas-soft p-4 font-mono text-[12px] leading-relaxed text-body">
+    <pre className="my-4 overflow-x-auto rounded-lg border border-hairline bg-canvas-soft p-4 font-mono text-[14px] leading-relaxed text-body">
       {children}
     </pre>
   ),
   blockquote: ({ children }) => (
-    <blockquote className="my-4 border-l-2 border-hairline-strong pl-4 text-[14px] text-mute">{children}</blockquote>
+    <blockquote className="my-4 border-l-2 border-hairline-strong pl-4 text-[16px] text-mute">{children}</blockquote>
   ),
   hr: () => <hr className="my-8 border-hairline" />,
   table: ({ children }) => (
     <div className="my-4 overflow-x-auto rounded-lg border border-hairline">
-      <table className="w-full border-collapse text-left text-[12px] tabular-nums">{children}</table>
+      <table className="w-full border-collapse text-left text-[14px] tabular-nums">{children}</table>
     </div>
   ),
   thead: ({ children }) => <thead className="bg-surface-2">{children}</thead>,
   th: ({ children }) => (
-    <th className="border-b border-hairline px-3 py-2 font-mono text-[11px] font-medium text-mute">
+    <th className="border-b border-hairline px-3 py-2 font-mono text-[13px] font-medium text-mute">
       {children}
     </th>
   ),
-  td: ({ children }) => <td className="border-b border-hairline px-3 py-2 text-[13px] text-body last:border-0">{children}</td>,
+  td: ({ children }) => <td className="border-b border-hairline px-3 py-2 text-[15px] text-body last:border-0">{children}</td>,
   strong: ({ children }) => <strong className="font-medium text-ink">{children}</strong>,
 }
 
