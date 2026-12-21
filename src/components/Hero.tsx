@@ -83,7 +83,7 @@ export default function Hero() {
             <span className="text-mute">
               <span className="text-green">$</span> ./blackhole --pixel
             </span>
-            <span className="text-hairline-strong">120 × 120</span>
+            <span className="text-mute">120 × 120</span>
           </div>
         </div>
       </div>

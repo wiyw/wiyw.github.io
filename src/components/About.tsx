@@ -98,7 +98,7 @@ function GithubCard() {
               href={profile.github}
               target="_blank"
               rel="noreferrer"
-              className="text-blue transition-colors hover:text-ink"
+              className="text-blue underline underline-offset-2 transition-colors hover:text-ink"
             >
               github.com/wiyw
             </a>

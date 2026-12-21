@@ -147,6 +147,7 @@ export default function HeroTerminal() {
         role="log"
         aria-live="polite"
         aria-label="Terminal output"
+        tabIndex={0}
         className="max-h-[300px] space-y-1 overflow-y-auto p-4 font-mono text-[14px] leading-relaxed md:p-5"
       >
         {lines.map((line) =>

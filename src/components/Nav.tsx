@@ -80,7 +80,6 @@ export default function Nav({ onOpenPalette, paletteOpen }: { onOpenPalette: () 
           type="button"
           onClick={onOpenPalette}
           className="ml-auto flex items-center gap-2 rounded-lg border border-hairline bg-surface px-2.5 py-1.5 text-[14px] text-mute transition-colors hover:border-hairline-strong hover:text-ink max-md:min-h-11 md:ml-0"
-          aria-label="Open command palette"
           aria-haspopup="dialog"
           aria-expanded={paletteOpen}
           aria-keyshortcuts="Meta+K Control+K /"
@@ -89,6 +88,7 @@ export default function Nav({ onOpenPalette, paletteOpen }: { onOpenPalette: () 
           <kbd className="hidden rounded border border-hairline px-1.5 py-0.5 font-mono text-[13px] text-mute sm:inline">
             ⌘K
           </kbd>
+          <span className="sr-only"> - open command palette</span>
         </button>
 
         <button

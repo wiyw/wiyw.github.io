@@ -100,10 +100,10 @@ export default function PostReader({
             <button
               type="button"
               onClick={onClose}
-              aria-label="Close post"
               className="rounded border border-hairline px-2 py-0.5 transition-colors hover:border-hairline-strong hover:text-ink max-sm:inline-flex max-sm:min-h-11 max-sm:items-center"
             >
               esc
+              <span className="sr-only"> close post</span>
             </button>
             <span
               aria-hidden="true"
